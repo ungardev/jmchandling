@@ -60,7 +60,7 @@ const legalYear = t('footer.legal').includes('2026')
         </a>
       </div>
 
-      <nav class="col-span-6 lg:col-span-2 lg:col-start-6" aria-label={t('footer.navLabel')}>
+      <nav class="col-span-6 lg:col-span-2 lg:col-start-5" aria-label={t('footer.navLabel')}>
         <p class="eyebrow eyebrow-on-dark">{t('footer.navTitle')}</p>
         <ul class="mt-5 space-y-3">
           <li><a href={`${homePath}#services`} class="text-sm text-cargo-white/80 transition-colors hover:text-cargo-white">{t('nav.services')}</a></li>
@@ -81,7 +81,7 @@ const legalYear = t('footer.legal').includes('2026')
 
       {/* Estaciones: el unico dato que no vive en la CTA ni en la pagina de
           contacto. */}
-      <div class="col-span-12 mt-10 lg:col-span-3 lg:col-start-8 lg:mt-0">
+      <div class="col-span-12 mt-10 lg:col-span-3 lg:col-start-7 lg:mt-0">
         <p class="eyebrow eyebrow-on-dark">{t('company.stationLabel')}</p>
         {stations.map((station) => (
           <div class="mt-5">
@@ -104,7 +104,7 @@ const legalYear = t('footer.legal').includes('2026')
 
       {/* Referencia tecnica de contacto: mono, sin etiquetas, en una sola
           columna. Es el registro completo; la CTA de la home solo enlaza. */}
-      <div class="col-span-12 mt-10 lg:col-span-2 lg:col-start-11 lg:mt-0">
+      <div class="col-span-12 mt-10 lg:col-span-3 lg:col-start-10 lg:mt-0">
         <p class="eyebrow eyebrow-on-dark">{t('footer.contact')}</p>
         <ul class="mt-5 space-y-2 font-mono text-xs text-cargo-white/80">
           <li>
