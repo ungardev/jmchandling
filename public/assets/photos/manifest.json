@@ -208,7 +208,7 @@
       "id": "equipment-gpu-alt",
       "group": "equipment",
       "altKey": "media.alt.equipmentGpuAlt",
-      "curated": false,
+      "curated": true,
       "src": "/assets/photos/equipment/equipment-gpu-alt-1280.webp",
       "width": 1280,
       "height": 1919,

@@ -103,7 +103,7 @@
       "src": "equipment/NG__1270-Editar.jpg",
       "group": "equipment",
       "altKey": "media.alt.equipmentGpuAlt",
-      "curated": false,
+      "curated": true,
       "widths": [640, 1280]
     },
     {

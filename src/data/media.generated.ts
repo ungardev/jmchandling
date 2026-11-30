@@ -106,6 +106,14 @@ export const equipmentGpu: MediaAsset = {
   srcset: "/assets/photos/equipment/equipment-gpu-640.webp 640w, /assets/photos/equipment/equipment-gpu-1280.webp 1280w",
 };
 
+export const equipmentGpuAlt: MediaAsset = {
+  src: "/assets/photos/equipment/equipment-gpu-alt-1280.webp",
+  width: 1280,
+  height: 1919,
+  altKey: "media.alt.equipmentGpuAlt",
+  srcset: "/assets/photos/equipment/equipment-gpu-alt-640.webp 640w, /assets/photos/equipment/equipment-gpu-alt-1280.webp 1280w",
+};
+
 export const familyRampGse: MediaAsset = {
   src: "/assets/photos/families/family-ramp-gse-1280.webp",
   width: 1280,
@@ -274,6 +282,7 @@ export const media = {
   "equipment-water-cart": equipmentWaterCart,
   "equipment-belt-loader": equipmentBeltLoader,
   "equipment-gpu": equipmentGpu,
+  "equipment-gpu-alt": equipmentGpuAlt,
   "family-ramp-gse": familyRampGse,
   "family-aircraft-care": familyAircraftCare,
   "family-fbo-operations": familyFboOperations,
