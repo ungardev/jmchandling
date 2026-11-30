@@ -1,0 +1,57 @@
+---
+import type { Locale } from '../../i18n/utils';
+import { useTranslations } from '../../i18n/utils';
+import { heroCards, type HeroCardIcon } from '../../data/heroCards';
+import Briefcase from '../ui/icons/Briefcase.astro';
+import Droplet from '../ui/icons/Droplet.astro';
+import Forklift from '../ui/icons/Forklift.astro';
+import Users from '../ui/icons/Users.astro';
+import Wrench from '../ui/icons/Wrench.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+/* El icono es parte del dato de la tarjeta, no una decision del componente. */
+const icons: Record<HeroCardIcon, typeof Forklift> = {
+  forklift: Forklift,
+  droplet: Droplet,
+  briefcase: Briefcase,
+  users: Users,
+  wrench: Wrench,
+};
+---
+
+<!-- Banda de capacidades: cinco tarjetas con icono y una linea de texto, entre
+     el hero y la cinta de aliados. Responde "que hacen" de un vistazo; el
+     acordeon de servicios, dos pantallas mas abajo, desarrolla el alcance.
+
+     Sin fondo propio, sin radio y sin sombra: la estructura la da el filete
+     superior, igual que en la reticula de equipos. Los iconos son SVG inline
+     (0 kB de JavaScript) y van marcados como decorativos: el texto ya dice
+     lo mismo y repetirlo seria redundancia para el lector de pantalla. -->
+<section aria-label={t('cards.label')} class="bg-cargo-mist py-16 md:py-20">
+  <div class="container-max">
+    <ul class="reveal grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        heroCards.map((card) => {
+          const Icon = icons[card.icon];
+          return (
+            <li class="border-t border-cargo-deep/20 pt-6">
+              <div class="flex items-start gap-3">
+                <Icon class="h-7 w-7 shrink-0 text-cargo-deep" />
+                <div>
+                  <h3 class="type-h3 text-cargo-deep">{t(card.titleKey)}</h3>
+                  <p class="type-meta mt-2 text-cargo-ink/75">{t(card.textKey)}</p>
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>

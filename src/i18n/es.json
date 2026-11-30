@@ -15,6 +15,29 @@
     "ctaPrimary": "Coordinar una operación",
     "ctaSecondary": "Ver capacidades"
   },
+  "cards": {
+    "label": "Capacidades operativas",
+    "item1": {
+      "title": "Equipos de apoyo en plataforma",
+      "text": "Empuje, remolque, energía externa, aire acondicionado y arranque neumático, carga y traslado de equipaje."
+    },
+    "item2": {
+      "title": "Cuidado de aeronaves",
+      "text": "Limpieza interior y exterior, con desinfección y desinsectación certificadas."
+    },
+    "item3": {
+      "title": "Operador de base fija",
+      "text": "Despacho, permisos de aterrizaje, resguardo de la aeronave y atención a la aviación corporativa."
+    },
+    "item4": {
+      "title": "Pasajeros y servicios especiales",
+      "text": "Check-in, embarque, asistencia PRM, menores sin acompañante y servicio a la tripulación."
+    },
+    "item5": {
+      "title": "Mantenimiento de equipos GSE",
+      "text": "Taller propio: mantenimiento preventivo y correctivo de toda la flota."
+    }
+  },
   "services": {
     "families": {
       "rampTitle": "Plataforma y GSE",

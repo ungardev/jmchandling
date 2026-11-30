@@ -4,6 +4,7 @@ import Header from '../../components/global/Header.astro';
 import Footer from '../../components/global/Footer.astro';
 import Hero from '../../components/home/Hero.astro';
 import AlliesStrip from '../../components/home/AlliesStrip.astro';
+import HeroCards from '../../components/home/HeroCards.astro';
 import ServiceAccordion from '../../components/home/ServiceAccordion.astro';
 import EquipmentGrid from '../../components/home/EquipmentGrid.astro';
 import SafetySection from '../../components/home/SafetySection.astro';
@@ -21,6 +22,7 @@ const t = useTranslations(locale);
     <span id="about" class="sr-only" aria-hidden="true"></span>
     <span id="empresa" class="sr-only" aria-hidden="true"></span>
     <Hero locale={locale} />
+    <HeroCards locale={locale} />
     <AlliesStrip locale={locale} />
     <ServiceAccordion locale={locale} />
     <EquipmentGrid locale={locale} />

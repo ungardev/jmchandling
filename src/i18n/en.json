@@ -15,6 +15,29 @@
     "ctaPrimary": "Coordinate an operation",
     "ctaSecondary": "View capabilities"
   },
+  "cards": {
+    "label": "Operational capabilities",
+    "item1": {
+      "title": "Ground support equipment on the apron",
+      "text": "Push-back, towing, external power, air conditioning and pneumatic start, cargo and baggage transfer."
+    },
+    "item2": {
+      "title": "Aircraft care",
+      "text": "Interior and exterior cleaning, with certified disinfection and pest control."
+    },
+    "item3": {
+      "title": "Fixed base operator",
+      "text": "Dispatch, landing permits, aircraft custody and corporate aviation services."
+    },
+    "item4": {
+      "title": "Passenger and special services",
+      "text": "Check-in, boarding, PRM assistance, unaccompanied minors and crew support."
+    },
+    "item5": {
+      "title": "GSE maintenance",
+      "text": "In-house workshop: preventive and corrective maintenance of the whole fleet."
+    }
+  },
   "services": {
     "families": {
       "rampTitle": "Ramp and GSE",

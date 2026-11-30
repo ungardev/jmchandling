@@ -44,6 +44,8 @@ Dot-notation, lowercase: `services.gseTitle`, `awb.track`, `nav.home`
 Top-level namespaces: `nav`, `hero`, `services`, `allies`, `about`, `equipment`, `safety`, `habilitations`, `quote`, `contact`, `company`, `stations`, `footer`, `form`, `common`, `meta`, `home`, `media`
 
 - `home.*` — copy de las secciones de la portada
+- `cards.*` — copy de la banda de capacidades bajo el hero (claves
+  posicionales `cards.item1` … `cards.item5`)
 - `media.alt.*` — texto alternativo de cada imagen (obligatorio: una clave por medio)
 - `company.*` — **fuente única de los datos de identidad**: razón social,
   correo, teléfonos, horario, RIF y códigos de certificación. Ningún otro
@@ -107,7 +109,32 @@ between Equipos and Seguridad so old external deep links still resolve.
 
 **No dupliques contenido entre la home y una pagina interna.** Si un bloque
 corporativo aparece completo en una pagina dedicada, la home lo enlaza, no lo
-repite. La home es: Hero → Allies → Servicios → Equipos → Seguridad → CTA.
+repite. La home es: Hero → Capacidades → Allies → Servicios → Equipos →
+Seguridad → CTA.
+
+### Banda de capacidades (bajo el hero)
+
+`src/components/home/HeroCards.astro` — cinco tarjetas con icono y una linea de
+texto, entre el hero y la cinta de aliados. Responde "que hacen" de un vistazo;
+el acordeon de servicios desarrolla el alcance dos pantallas mas abajo.
+
+- **Sin fondo propio, sin radio y sin sombra**: la estructura la da el filete
+  superior, igual que en la retícula de equipos. Un cuadro redondeado con
+  sombra es exactamente el patrón que este sitio no usa.
+- **Icono a la izquierda, texto a la derecha** (el titulo alineado con el
+  centro optical del icono). En movil las cinco tarjetas se apilan, una tras
+  otra, conservando el mismo esquema interno.
+- **Iconos SVG inline** en `src/components/ui/icons/`, adapted de Lucide
+  (ISC License). Sin dependencia npm y sin fuente de iconos: 0 kB de JavaScript.
+  Los iconos son decorativos (`aria-hidden`): el texto ya dice lo mismo.
+- **El icono es parte del dato** (`src/data/heroCards.ts`), no una decision del
+  componente. Cambiar de concepto es una linea.
+- El copy vive en `cards.*` con claves **posicionales** (`cards.item1` …
+  `cards.item5`) porque el cliente puede reemplazar el contenido de la banda:
+  lo que no cambia es el orden, no el tema de cada tarjeta.
+- Sin encabezado visible: la banda es una lista de capacidades y el titulo del
+  hero ya dice de que trata la pagina. El nombre accesible va en `aria-label`.
+
 
 Deep-link targets that must keep resolving:
 - Service families on the home page: `#ramp-gse`, `#aircraft-care`,
@@ -337,7 +364,7 @@ template:
 src/
 ├── components/
 │   ├── global/     Header.astro, Footer.astro
-│   ├── home/       Hero, AlliesStrip, ServiceAccordion,
+│   ├── home/       Hero, HeroCards, AlliesStrip, ServiceAccordion,
 │   │               EquipmentGrid, SafetySection, RequestPrompt
 │   ├── pages/      AboutPage.astro, ContactPage.astro (compartidos ES/EN)
 │   ├── contact/    QuoteForm.astro, ContactInfo.astro, FormStatus.astro
@@ -346,7 +373,8 @@ src/
 │                   Label.astro,
 │                   Figure.astro, SpecTable.astro, icons/
 ├── data/           siteContent.ts, allies.ts, credentials.ts, stations.ts,
-│                   habilitations.ts, reasons.ts, media.generated.ts (GENERATED)
+│                   habilitations.ts, reasons.ts, heroCards.ts,
+│                   media.generated.ts (GENERATED)
 ├── i18n/           es.json, en.json, utils.ts
 ├── layouts/        Layout.astro
 ├── pages/
