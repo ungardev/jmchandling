@@ -41,7 +41,7 @@ Tailwind classes: `bg-cargo-deep`, `text-cargo-emerald`, `border-cargo-light`, e
 ### Key naming
 Dot-notation, lowercase: `services.gseTitle`, `awb.track`, `nav.home`
 
-Top-level namespaces: `nav`, `hero`, `services`, `allies`, `about`, `equipment`, `safety`, `quote`, `contact`, `company`, `stations`, `footer`, `form`, `common`, `meta`, `home`, `media`
+Top-level namespaces: `nav`, `hero`, `services`, `allies`, `about`, `equipment`, `safety`, `habilitations`, `quote`, `contact`, `company`, `stations`, `footer`, `form`, `common`, `meta`, `home`, `media`
 
 - `home.*` — copy de las secciones de la portada
 - `media.alt.*` — texto alternativo de cada imagen (obligatorio: una clave por medio)
@@ -53,6 +53,11 @@ Top-level namespaces: `nav`, `hero`, `services`, `allies`, `about`, `equipment`,
   IATA/ICAO, estación principal) vive en `src/data/stations.ts`; el copy en
   `stations.*`. Una estación sin dirección confirmada **no la publica**: el
   bloque se omite, no se inventa.
+- `habilitations.*` — categorías de la RAV 111 que JMC tiene habilitadas. La
+  estructura vive en `src/data/habilitations.ts`, con la marca `confirmed`.
+  **Solo se renderizan las categorías confirmadas por el cliente**: las
+  pendientes están en el archivo, con su copy listo, pero no se publican.
+  La home declara y enlaza; la fila completa vive en `/es/sobre-jmc`.
 
 ### Translation function
 ```ts
@@ -341,7 +346,7 @@ src/
 │                   Label.astro,
 │                   Figure.astro, SpecTable.astro, icons/
 ├── data/           siteContent.ts, allies.ts, credentials.ts, stations.ts,
-│                   media.generated.ts (GENERATED)
+│                   habilitations.ts, reasons.ts, media.generated.ts (GENERATED)
 ├── i18n/           es.json, en.json, utils.ts
 ├── layouts/        Layout.astro
 ├── pages/
