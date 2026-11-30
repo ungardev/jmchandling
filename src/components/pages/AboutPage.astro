@@ -138,6 +138,7 @@ const milestones = [
               title={t(credential.titleKey)}
               issuer={t(credential.issuerKey)}
               validity={credential.validityKey ? t(credential.validityKey) : undefined}
+              basis={credential.basisKey ? t(credential.basisKey) : undefined}
               evidenceHref={credential.evidenceHref}
               evidenceLabel={credential.evidenceHref ? t(credential.codeKey) : undefined}
             />

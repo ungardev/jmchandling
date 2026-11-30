@@ -10,7 +10,6 @@ export interface ServiceFamily {
   titleKey: string;
   descriptionKey: string;
   media: string;
-  mediaAltKey: string;
   serviceKeys: string[];
 }
 
@@ -28,7 +27,6 @@ export const serviceFamilies: ServiceFamily[] = [
     titleKey: 'services.families.rampTitle',
     descriptionKey: 'services.families.rampDesc',
     media: '/assets/photos/families/family-ramp-gse-640.webp',
-    mediaAltKey: 'services.media.rampAlt',
     serviceKeys: ['gse'],
   },
   {
@@ -36,7 +34,6 @@ export const serviceFamilies: ServiceFamily[] = [
     titleKey: 'services.families.aircraftCareTitle',
     descriptionKey: 'services.families.aircraftCareDesc',
     media: '/assets/photos/families/family-aircraft-care-640.webp',
-    mediaAltKey: 'services.media.aircraftCareAlt',
     serviceKeys: ['interior', 'exterior', 'disinfection'],
   },
   {
@@ -44,7 +41,6 @@ export const serviceFamilies: ServiceFamily[] = [
     titleKey: 'services.families.operationsTitle',
     descriptionKey: 'services.families.operationsDesc',
     media: '/assets/photos/families/family-fbo-operations-640.webp',
-    mediaAltKey: 'services.media.operationsAlt',
     serviceKeys: ['obf'],
   },
   {
@@ -52,7 +48,6 @@ export const serviceFamilies: ServiceFamily[] = [
     titleKey: 'services.families.passengerTitle',
     descriptionKey: 'services.families.passengerDesc',
     media: '/assets/photos/families/family-passenger-services-640.webp',
-    mediaAltKey: 'services.media.passengerAlt',
     serviceKeys: ['passenger', 'special'],
   },
   {
@@ -60,7 +55,6 @@ export const serviceFamilies: ServiceFamily[] = [
     titleKey: 'services.families.maintenanceTitle',
     descriptionKey: 'services.families.maintenanceDesc',
     media: '/assets/photos/families/family-gse-maintenance-640.webp',
-    mediaAltKey: 'services.media.maintenanceAlt',
     serviceKeys: ['maintenance'],
   },
 ];

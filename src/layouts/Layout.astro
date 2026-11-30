@@ -2,6 +2,7 @@
 import type { Locale } from '../i18n/utils';
 import { getAlternateUrls, useTranslations } from '../i18n/utils';
 import { serviceFamilies, services } from '../data/siteContent';
+import { credentials } from '../data/credentials';
 import '../styles/global.css';
 
 export interface Props {
@@ -37,8 +38,7 @@ const organizationSchema = {
   url: siteUrl,
   logo: `${siteUrl}/assets/brand/logo-complete-white-1024.webp`,
   image: `${siteUrl}${ogImage}`,
-  description:
-    'Servicios especializados aeroportuarios en Maiquetía: apoyo en plataforma con equipos GSE, cuidado de aeronaves, OBF, tráfico de pasajeros y mantenimiento.',
+  description: t('meta.homeDesc'),
   foundingDate: '2012',
   taxID: t('company.rif'),
   address: {
@@ -49,6 +49,15 @@ const organizationSchema = {
     streetAddress: `${t('company.addressLine1')}, ${t('company.addressLine2')}`,
   },
   areaServed: 'VE',
+  hasCredential: credentials.map((credential) => ({
+    '@type': 'EducationalOccupationalCredential',
+    name: t(credential.codeKey),
+    description: t(credential.titleKey),
+    recognizedBy: {
+      '@type': 'GovernmentOrganization',
+      name: t(credential.issuerKey),
+    },
+  })),
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer service',

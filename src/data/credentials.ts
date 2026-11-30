@@ -23,6 +23,8 @@ export interface Credential {
   issuerKey: string;
   /** Vigencia o alcance. Si es indefinida, la credencial no la muestra. */
   validityKey?: string;
+  /** Base normativa que sustenta la credencial. */
+  basisKey?: string;
   /** Enlace al documento original (solo cuando existe evidencia). */
   evidenceHref?: string;
 }
@@ -35,6 +37,7 @@ export const credentials: Credential[] = [
     titleKey: 'credentials.ceseaTitle',
     issuerKey: 'credentials.ceseaIssuer',
     validityKey: 'credentials.ceseaValidity',
+    basisKey: 'credentials.ceseaBasis',
     evidenceHref: '/assets/photos/families/cert-cesea-1280.webp',
   },
   {
@@ -44,6 +47,7 @@ export const credentials: Credential[] = [
     titleKey: 'credentials.smsTitle',
     issuerKey: 'credentials.smsIssuer',
     validityKey: 'credentials.smsValidity',
+    basisKey: 'credentials.smsBasis',
     evidenceHref: '/assets/photos/families/safety-sms-1280.webp',
   },
   {
@@ -53,5 +57,6 @@ export const credentials: Credential[] = [
     titleKey: 'credentials.ravTitle',
     issuerKey: 'credentials.ravIssuer',
     validityKey: 'credentials.ravValidity',
+    basisKey: 'credentials.ravReference',
   },
 ];
