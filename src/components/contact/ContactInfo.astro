@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../../i18n/utils';
 import { useTranslations } from '../../i18n/utils';
+import { stations } from '../../data/stations';
 import Badge from '../ui/Badge.astro';
 
 export interface Props {
@@ -19,7 +20,25 @@ const t = useTranslations(locale);
       <dt class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-cargo-light">
         {t('contact.addressLabel')}
       </dt>
-      <dd class="type-body mt-2 max-w-lg text-cargo-white/85">{t('contact.address')}</dd>
+      <dd class="mt-4 space-y-5">
+        {stations.map((station) => (
+          <div>
+            <p class="font-mono text-xs text-cargo-light/90">{station.icao} · {station.iata}</p>
+            <p class="type-body mt-1 text-cargo-white/85">{t(station.nameKey)}</p>
+            <p class="type-meta mt-1 text-cargo-white/70">
+              {t(station.cityKey)}, {t(station.regionKey)}
+            </p>
+            {station.addressKey && (
+              <p class="type-meta mt-1 max-w-lg leading-relaxed text-cargo-white/70">
+                {t(station.addressKey)}
+              </p>
+            )}
+            {station.sinceKey && (
+              <p class="mt-1 font-mono text-xs text-cargo-light/70">{t(station.sinceKey)}</p>
+            )}
+          </div>
+        ))}
+      </dd>
     </div>
     <div class="border-t border-cargo-light/20 py-4">
       <dt class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-cargo-light">

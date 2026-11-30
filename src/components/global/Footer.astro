@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../../i18n/utils';
 import { switchLocalePath, useTranslations } from '../../i18n/utils';
+import { stations } from '../../data/stations';
 import ArrowUpRight from '../ui/icons/ArrowUpRight.astro';
 
 export interface Props {
@@ -78,21 +79,32 @@ const legalYear = t('footer.legal').includes('2026')
         </ul>
       </nav>
 
-      {/* Estacion: el unico dato que no vive en la CTA ni en la pagina de
+      {/* Estaciones: el unico dato que no vive en la CTA ni en la pagina de
           contacto. */}
-      <div class="col-span-6 lg:col-span-2">
+      <div class="col-span-12 mt-10 lg:col-span-3 lg:col-start-8 lg:mt-0">
         <p class="eyebrow eyebrow-on-dark">{t('company.stationLabel')}</p>
-        <p class="mt-5 font-mono text-sm text-cargo-white/85">{t('company.station')}</p>
-        <address class="mt-5 not-italic">
-          <p class="text-sm text-cargo-white/70">{t('company.addressLine1')}</p>
-          <p class="text-sm text-cargo-white/70">{t('company.addressLine2')}</p>
-          <p class="text-sm text-cargo-white/70">{t('company.addressLine3')}</p>
-        </address>
+        {stations.map((station) => (
+          <div class="mt-5">
+            <p class="font-mono text-sm text-cargo-white/85">{station.icao} · {station.iata}</p>
+            <p class="mt-2 text-sm text-cargo-white/70">{t(station.nameKey)}</p>
+            <p class="text-sm text-cargo-white/70">
+              {t(station.cityKey)}, {t(station.regionKey)}
+            </p>
+            {station.addressKey && (
+              <address class="mt-2 not-italic">
+                <p class="text-xs leading-relaxed text-cargo-white/60">{t(station.addressKey)}</p>
+              </address>
+            )}
+            {station.sinceKey && (
+              <p class="mt-1 font-mono text-xs text-cargo-light/70">{t(station.sinceKey)}</p>
+            )}
+          </div>
+        ))}
       </div>
 
       {/* Referencia tecnica de contacto: mono, sin etiquetas, en una sola
           columna. Es el registro completo; la CTA de la home solo enlaza. */}
-      <div class="col-span-12 mt-10 lg:col-span-3 lg:col-start-10 lg:mt-0">
+      <div class="col-span-12 mt-10 lg:col-span-2 lg:col-start-11 lg:mt-0">
         <p class="eyebrow eyebrow-on-dark">{t('footer.contact')}</p>
         <ul class="mt-5 space-y-2 font-mono text-xs text-cargo-white/80">
           <li>

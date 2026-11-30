@@ -3,6 +3,7 @@ import type { Locale } from '../i18n/utils';
 import { getAlternateUrls, useTranslations } from '../i18n/utils';
 import { serviceFamilies, services } from '../data/siteContent';
 import { credentials } from '../data/credentials';
+import { primaryStation, stations } from '../data/stations';
 import '../styles/global.css';
 
 export interface Props {
@@ -33,7 +34,7 @@ const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${siteUrl}/#organization`,
-  name: 'Servicios Especializados JMC, C.A.',
+  name: t('company.legalName'),
   alternateName: 'JMC Handling',
   url: siteUrl,
   logo: `${siteUrl}/assets/brand/logo-complete-white-1024.webp`,
@@ -41,13 +42,17 @@ const organizationSchema = {
   description: t('meta.homeDesc'),
   foundingDate: '2012',
   taxID: t('company.rif'),
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Maiquetía',
-    addressRegion: 'La Guaira',
-    addressCountry: 'VE',
-    streetAddress: `${t('company.addressLine1')}, ${t('company.addressLine2')}`,
-  },
+  location: stations.map((station) => ({
+    '@type': 'Place',
+    name: t(station.nameKey),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: t(station.cityKey),
+      addressRegion: t(station.regionKey),
+      addressCountry: 'VE',
+      ...(station.addressKey ? { streetAddress: t(station.addressKey) } : {}),
+    },
+  })),
   areaServed: 'VE',
   hasCredential: credentials.map((credential) => ({
     '@type': 'EducationalOccupationalCredential',
@@ -72,7 +77,7 @@ const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   '@id': `${siteUrl}/#localbusiness`,
-  name: 'Servicios Especializados JMC, C.A.',
+  name: t('company.legalName'),
   url: siteUrl,
   image: `${siteUrl}${ogImage}`,
   telephone: `+${t('company.phoneVzla').replace(/[^+0-9]/g, '')}`,
@@ -81,10 +86,10 @@ const localBusinessSchema = {
   parentOrganization: { '@id': `${siteUrl}/#organization` },
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Maiquetía',
-    addressRegion: 'La Guaira',
+    addressLocality: t(primaryStation.cityKey),
+    addressRegion: t(primaryStation.regionKey),
     addressCountry: 'VE',
-    streetAddress: `${t('company.addressLine1')}, ${t('company.addressLine2')}`,
+    ...(primaryStation.addressKey ? { streetAddress: t(primaryStation.addressKey) } : {}),
   },
   geo: {
     '@type': 'GeoCoordinates',

@@ -1,7 +1,7 @@
 # AGENTS.md — JMC Handling Site Conventions
 
 This file documents conventions and constraints for any AI agent working on this codebase.
-Last updated: 2026-10-25
+Last updated: 2026-11-05
 
 ---
 
@@ -41,15 +41,18 @@ Tailwind classes: `bg-cargo-deep`, `text-cargo-emerald`, `border-cargo-light`, e
 ### Key naming
 Dot-notation, lowercase: `services.gseTitle`, `awb.track`, `nav.home`
 
-Top-level namespaces: `nav`, `hero`, `services`, `allies`, `about`, `equipment`, `safety`, `quote`, `contact`, `company`, `footer`, `form`, `common`, `meta`, `home`, `media`
+Top-level namespaces: `nav`, `hero`, `services`, `allies`, `about`, `equipment`, `safety`, `quote`, `contact`, `company`, `stations`, `footer`, `form`, `common`, `meta`, `home`, `media`
 
 - `home.*` — copy de las secciones de la portada
 - `media.alt.*` — texto alternativo de cada imagen (obligatorio: una clave por medio)
 - `company.*` — **fuente única de los datos de identidad**: razón social,
-  correo, teléfonos, horario, dirección, estación, RIF y códigos de
-  certificación. Ningún otro namespace repite estos valores. Los valores
-  técnicos que no son copy (endpoint del formulario, `_cc`) viven en
-  `src/data/company.ts`.
+  correo, teléfonos, horario, RIF y códigos de certificación. Ningún otro
+  namespace repite estos valores. Los valores técnicos que no son copy
+  (endpoint del formulario, `_cc`) viven en `src/data/company.ts`.
+- `stations.*` — dirección y estación por aeropuerto. La estructura (códigos
+  IATA/ICAO, estación principal) vive en `src/data/stations.ts`; el copy en
+  `stations.*`. Una estación sin dirección confirmada **no la publica**: el
+  bloque se omite, no se inventa.
 
 ### Translation function
 ```ts
@@ -337,7 +340,7 @@ src/
 │                   Credential.astro, CredentialMark.astro, IndexLabel.astro,
 │                   Label.astro,
 │                   Figure.astro, SpecTable.astro, icons/
-├── data/           siteContent.ts, allies.ts, credentials.ts,
+├── data/           siteContent.ts, allies.ts, credentials.ts, stations.ts,
 │                   media.generated.ts (GENERATED)
 ├── i18n/           es.json, en.json, utils.ts
 ├── layouts/        Layout.astro
@@ -366,7 +369,19 @@ scripts/
 ├── optimize-assets.mjs   WebP pipeline, video transcode, OG raster
 ├── check-i18n.mjs        i18n integrity checker
 └── check-links.py        internal link + fragment validator
+
+docs/
+├── Brochure 2 JMC.pdf            material del cliente (folleto)
+├── Funciones_Equipos_Aeropuerto.pdf   manual de equipos del cliente
+├── negocio-propuesta-correo-zoho.md   propuesta comercial de correo (cliente)
+└── negocio-runbook-email.md           procedimiento operativo de implantación
 ```
+
+> `docs/negocio-*` son documentos **de negocio**, no de sitio: no los publica
+> Astro, no llevan i18n y no se validan con `npm run verify`. Contienen
+> procedimientos para terceros (DNS, Zoho, facturación) y cifras comerciales.
+> Cuando cambie el estado real del dominio, el formulario o la razón social del
+> cliente, hay que actualizarlos en el mismo commit que el cambio.
 
 ---
 
