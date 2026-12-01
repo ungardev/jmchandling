@@ -1,12 +1,17 @@
 ---
 import type { Locale } from '../../i18n/utils';
 import { useTranslations } from '../../i18n/utils';
-import { heroCards, type HeroCardIcon } from '../../data/heroCards';
+import {
+  habilitationClaim,
+  habilitations,
+  type HabilitationIcon,
+} from '../../data/habilitations';
+import ActionLink from '../ui/ActionLink.astro';
 import Briefcase from '../ui/icons/Briefcase.astro';
-import Droplet from '../ui/icons/Droplet.astro';
 import Forklift from '../ui/icons/Forklift.astro';
-import Users from '../ui/icons/Users.astro';
-import Wrench from '../ui/icons/Wrench.astro';
+import ShieldCheck from '../ui/icons/ShieldCheck.astro';
+import Utensils from '../ui/icons/Utensils.astro';
+import Warehouse from '../ui/icons/Warehouse.astro';
 
 export interface Props {
   locale: Locale;
@@ -14,38 +19,54 @@ export interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const aboutPath = locale === 'es' ? '/es/sobre-jmc' : '/en/about-jmc';
 
-/* El icono es parte del dato de la tarjeta, no una decision del componente. */
-const icons: Record<HeroCardIcon, typeof Forklift> = {
+/* El icono es parte del dato de la habilitacion, no una decision del
+   componente: cambiar de concepto es una linea en src/data/habilitations.ts. */
+const icons: Record<HabilitationIcon, typeof Forklift> = {
   forklift: Forklift,
-  droplet: Droplet,
+  warehouse: Warehouse,
+  utensils: Utensils,
   briefcase: Briefcase,
-  users: Users,
-  wrench: Wrench,
+  'shield-check': ShieldCheck,
 };
+
+const leadKey = habilitationClaim === 'held' ? 'habilitations.leadHeld' : 'habilitations.lead';
 ---
 
-<!-- Banda de capacidades: cinco tarjetas con icono y una linea de texto, entre
-     el hero y la cinta de aliados. Responde "que hacen" de un vistazo; el
-     acordeon de servicios, dos pantallas mas abajo, desarrolla el alcance.
+<!-- Banda de habilitaciones: las cinco categorias de la RAV 111 con una linea
+     cada una, entre el hero y la cinta de aliados. Es el marco legal en el que
+     opera JMC; el alcance completo de cada una esta en la pagina de la
+     empresa, a la que lleva el unico enlace de la banda.
 
      Sin fondo propio, sin radio y sin sombra: la estructura la da el filete
      superior, igual que en la reticula de equipos. Los iconos son SVG inline
      (0 kB de JavaScript) y van marcados como decorativos: el texto ya dice
      lo mismo y repetirlo seria redundancia para el lector de pantalla. -->
-<section aria-label={t('cards.label')} class="bg-cargo-mist py-16 md:py-20">
+<section aria-label={t('habilitations.label')} class="bg-cargo-mist py-16 md:py-20">
   <div class="container-max">
-    <ul class="reveal grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+    <p class="eyebrow eyebrow-on-light">{t('habilitations.label')}</p>
+    <p class="type-lead mt-4 max-w-3xl text-cargo-ink/80">{t(leadKey)}</p>
+    <p class="mt-4 font-mono text-xs uppercase tracking-[0.08em] text-cargo-deep/70">
+      {t('credentials.ravReference')}
+    </p>
+
+    <ul class="reveal mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
       {
-        heroCards.map((card) => {
-          const Icon = icons[card.icon];
+        habilitations.map((habilitation) => {
+          const Icon = icons[habilitation.icon];
           return (
             <li class="border-t border-cargo-deep/20 pt-6">
               <div class="flex items-start gap-3">
                 <Icon class="h-7 w-7 shrink-0 text-cargo-deep" />
                 <div>
-                  <h3 class="type-h3 text-cargo-deep">{t(card.titleKey)}</h3>
-                  <p class="type-meta mt-2 text-cargo-ink/75">{t(card.textKey)}</p>
+                  <h3 class="type-h3 text-cargo-deep">{t(habilitation.titleKey)}</h3>
+                  <p class="type-meta mt-2 text-cargo-ink/75">{t(habilitation.summaryKey)}</p>
+                  {habilitationClaim === 'held' && habilitation.sectionsKey && (
+                    <p class="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-cargo-deep/70">
+                      {t(habilitation.sectionsKey)}
+                    </p>
+                  )}
                 </div>
               </div>
             </li>
@@ -53,5 +74,9 @@ const icons: Record<HeroCardIcon, typeof Forklift> = {
         })
       }
     </ul>
+
+    <ActionLink href={`${aboutPath}#habilitaciones`} class="mt-12">
+      {t('habilitations.link')}
+    </ActionLink>
   </div>
 </section>

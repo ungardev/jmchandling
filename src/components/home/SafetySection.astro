@@ -12,7 +12,6 @@ export interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const aboutPath = locale === 'es' ? '/es/sobre-jmc' : '/en/about-jmc';
-const habilitationsPath = `${aboutPath}#habilitaciones`;
 ---
 
 <section
@@ -52,18 +51,8 @@ const habilitationsPath = `${aboutPath}#habilitaciones`;
       }
     </ul>
 
-    <ActionLink href={aboutPath} tone="dark" class="mt-12">
+    <ActionLink href={`${aboutPath}#autorizacion`} tone="dark" class="mt-12">
       {t('safety.credentialsLink')}
     </ActionLink>
-
-    {/* Las habilitaciones viven en la pagina de la empresa: la home declara y
-        enlaza, la pagina dedicada muestra la fila completa. */}
-    <div class="mt-14 border-t border-cargo-light/20 pt-10">
-      <p class="eyebrow eyebrow-on-dark">{t('habilitations.label')}</p>
-      <p class="type-lead mt-4 max-w-2xl text-cargo-white/85">{t('habilitations.lead')}</p>
-      <ActionLink href={habilitationsPath} tone="dark" class="mt-6">
-        {t('habilitations.link')}
-      </ActionLink>
-    </div>
   </div>
 </section>

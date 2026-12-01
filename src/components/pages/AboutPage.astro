@@ -1,8 +1,8 @@
 ---
 import type { Locale } from '../../i18n/utils';
-import { useTranslations } from '../../i18n/utils';
+import { getLocalizedArray, useTranslations } from '../../i18n/utils';
 import { credentials } from '../../data/credentials';
-import { confirmedHabilitations } from '../../data/habilitations';
+import { habilitations } from '../../data/habilitations';
 import { reasons } from '../../data/reasons';
 import Section from '../ui/Section.astro';
 import Credential from '../ui/Credential.astro';
@@ -129,26 +129,27 @@ const milestones = [
   </div>
 
   <div class="mt-4">
-    {confirmedHabilitations.map((habilitation, position) => (
+    {habilitations.map((habilitation, position) => (
       <div class="grid grid-cols-12 gap-x-6 gap-y-3 border-t border-cargo-deep/20 py-8">
         <div class="col-span-12 lg:col-span-1">
           <IndexLabel index={String(position + 1).padStart(2, '0')} />
         </div>
         <div class="col-span-12 lg:col-span-5">
           <h3 class="type-h3 text-cargo-deep">{t(habilitation.titleKey)}</h3>
-          <p class="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-cargo-deep/70">
-            {t(habilitation.sectionsKey)}
-          </p>
         </div>
         <div class="col-span-12 lg:col-span-6">
-          <p class="type-body text-cargo-ink/80">{t(habilitation.scopeKey)}</p>
+          <ul>
+            {getLocalizedArray(locale, habilitation.bulletsKey).map((bullet) => (
+              <li class="type-body text-cargo-ink/80 before:mr-2 before:content-['—']">{bullet}</li>
+            ))}
+          </ul>
         </div>
       </div>
     ))}
   </div>
 </Section>
 
-<Section background="deep" padY="xl" ariaLabel={t('about.authorizationLabel')}>
+<Section id="autorizacion" background="deep" padY="xl" ariaLabel={t('about.authorizationLabel')}>
   <div class="grid-12 items-start">
     <div class="col-span-12 lg:col-span-5">
       <p class="eyebrow eyebrow-on-dark">{t('about.authorizationLabel')}</p>

@@ -44,8 +44,6 @@ Dot-notation, lowercase: `services.gseTitle`, `awb.track`, `nav.home`
 Top-level namespaces: `nav`, `hero`, `services`, `allies`, `about`, `equipment`, `safety`, `habilitations`, `quote`, `contact`, `company`, `stations`, `footer`, `form`, `common`, `meta`, `home`, `media`
 
 - `home.*` — copy de las secciones de la portada
-- `cards.*` — copy de la banda de capacidades bajo el hero (claves
-  posicionales `cards.item1` … `cards.item5`)
 - `media.alt.*` — texto alternativo de cada imagen (obligatorio: una clave por medio)
 - `company.*` — **fuente única de los datos de identidad**: razón social,
   correo, teléfonos, horario, RIF y códigos de certificación. Ningún otro
@@ -55,11 +53,20 @@ Top-level namespaces: `nav`, `hero`, `services`, `allies`, `about`, `equipment`,
   IATA/ICAO, estación principal) vive en `src/data/stations.ts`; el copy en
   `stations.*`. Una estación sin dirección confirmada **no la publica**: el
   bloque se omite, no se inventa.
-- `habilitations.*` — categorías de la RAV 111 que JMC tiene habilitadas. La
-  estructura vive en `src/data/habilitations.ts`, con la marca `confirmed`.
-  **Solo se renderizan las categorías confirmadas por el cliente**: las
-  pendientes están en el archivo, con su copy listo, pero no se publican.
-  La home declara y enlaza; la fila completa vive en `/es/sobre-jmc`.
+- `habilitations.*` — las cinco categorías de la RAV 111 (equipos de apoyo en
+  plataforma, almacenes de carga y correo, suministro de alimentos y bebidas,
+  operador de base fija y AVSEC). La estructura vive en
+  `src/data/habilitations.ts`, con el icono de cada categoría.
+  **Como las declara el sitio lo decide `habilitationClaim`**:
+  - `framework` (por defecto) — el sitio presenta las cinco categorías como el
+    marco legal en el que opera y cita su certificado CESEA-021. Es lo que se
+    publica mientras el cliente no entregue el anexo "Especificaciones para
+    las Operaciones" del certificado.
+  - `held` — el sitio afirma que JMC tiene las cinco. **Solo con esa
+    confirmación en mano**: es una declaración legal, no una línea de copy.
+  Las secciones acreditadas que constan en el folleto del cliente (GSE: 1–8;
+  OBF: 1, 4, 6 y 7) viven en las descripciones de esos servicios
+  (`services.gseDesc`, `services.obfDesc`), pegadas al servicio que amparan.
 
 ### Translation function
 ```ts
@@ -112,11 +119,13 @@ corporativo aparece completo en una pagina dedicada, la home lo enlaza, no lo
 repite. La home es: Hero → Capacidades → Allies → Servicios → Equipos →
 Seguridad → CTA.
 
-### Banda de capacidades (bajo el hero)
+### Banda de habilitaciones (bajo el hero)
 
-`src/components/home/HeroCards.astro` — cinco tarjetas con icono y una linea de
-texto, entre el hero y la cinta de aliados. Responde "que hacen" de un vistazo;
-el acordeon de servicios desarrolla el alcance dos pantallas mas abajo.
+`src/components/home/HeroCards.astro` — las cinco categorias de habilitacion
+de la RAV 111 con icono y una linea de texto, entre el hero y la cinta de
+aliados. Es el marco legal en el que opera JMC; el alcance completo de cada
+categoria esta en `/es/sobre-jmc#habilitaciones`, a donde lleva el unico
+enlace de la banda.
 
 - **Sin fondo propio, sin radio y sin sombra**: la estructura la da el filete
   superior, igual que en la retícula de equipos. Un cuadro redondeado con
@@ -127,14 +136,17 @@ el acordeon de servicios desarrolla el alcance dos pantallas mas abajo.
 - **Iconos SVG inline** en `src/components/ui/icons/`, adapted de Lucide
   (ISC License). Sin dependencia npm y sin fuente de iconos: 0 kB de JavaScript.
   Los iconos son decorativos (`aria-hidden`): el texto ya dice lo mismo.
-- **El icono es parte del dato** (`src/data/heroCards.ts`), no una decision del
-  componente. Cambiar de concepto es una linea.
-- El copy vive en `cards.*` con claves **posicionales** (`cards.item1` …
-  `cards.item5`) porque el cliente puede reemplazar el contenido de la banda:
-  lo que no cambia es el orden, no el tema de cada tarjeta.
-- Sin encabezado visible: la banda es una lista de capacidades y el titulo del
-  hero ya dice de que trata la pagina. El nombre accesible va en `aria-label`.
-
+- **El icono es parte del dato** (`src/data/habilitations.ts`), no una decision
+  del componente. Cambiar de concepto es una linea.
+- **Una linea aqui, el alcance completo alla**: la banda lleva el resumen
+  (`habilitations.<clave>.summary`) y la pagina de la empresa las viñetas
+  completas (`habilitations.<clave>.bullets`). Nunca el mismo texto dos veces.
+- Encabezado con **eyebrow**, no con H2: el eyebrow lleva el estandar (el dato
+  que informa) y un H2 competiria con "¿Que requiere su operacion?" del
+  acordeon, a una pantalla de distancia.
+- **Un solo enlace** al final de la banda. La banda de seguridad enlaza a
+  `#autorizacion` (las credenciales y sus escaneos) y esta a `#habilitaciones`
+  (las categorias): dos destinos distintos, nunca el mismo CTA dos veces.
 
 Deep-link targets that must keep resolving:
 - Service families on the home page: `#ramp-gse`, `#aircraft-care`,
@@ -364,7 +376,7 @@ template:
 src/
 ├── components/
 │   ├── global/     Header.astro, Footer.astro
-│   ├── home/       Hero, HeroCards, AlliesStrip, ServiceAccordion,
+│   ├── home/       Hero, HeroCards (banda de habilitaciones), AlliesStrip, ServiceAccordion,
 │   │               EquipmentGrid, SafetySection, RequestPrompt
 │   ├── pages/      AboutPage.astro, ContactPage.astro (compartidos ES/EN)
 │   ├── contact/    QuoteForm.astro, ContactInfo.astro, FormStatus.astro
@@ -373,7 +385,7 @@ src/
 │                   Label.astro,
 │                   Figure.astro, SpecTable.astro, icons/
 ├── data/           siteContent.ts, allies.ts, credentials.ts, stations.ts,
-│                   habilitations.ts, reasons.ts, heroCards.ts,
+│                   habilitations.ts, reasons.ts,
 │                   media.generated.ts (GENERATED)
 ├── i18n/           es.json, en.json, utils.ts
 ├── layouts/        Layout.astro

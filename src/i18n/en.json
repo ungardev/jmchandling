@@ -15,29 +15,6 @@
     "ctaPrimary": "Coordinate an operation",
     "ctaSecondary": "View capabilities"
   },
-  "cards": {
-    "label": "Operational capabilities",
-    "item1": {
-      "title": "Ground support equipment on the apron",
-      "text": "Push-back, towing, external power, air conditioning and pneumatic start, cargo and baggage transfer."
-    },
-    "item2": {
-      "title": "Aircraft care",
-      "text": "Interior and exterior cleaning, with certified disinfection and pest control."
-    },
-    "item3": {
-      "title": "Fixed base operator",
-      "text": "Dispatch, landing permits, aircraft custody and corporate aviation services."
-    },
-    "item4": {
-      "title": "Passenger and special services",
-      "text": "Check-in, boarding, PRM assistance, unaccompanied minors and crew support."
-    },
-    "item5": {
-      "title": "GSE maintenance",
-      "text": "In-house workshop: preventive and corrective maintenance of the whole fleet."
-    }
-  },
   "services": {
     "families": {
       "rampTitle": "Ramp and GSE",
@@ -52,7 +29,7 @@
       "maintenanceDesc": "Preventive and corrective support to keep the fleet available and safe."
     },
     "gseTitle": "Ground Support Equipment (GSE)",
-    "gseDesc": "Ground support equipment fleet for ramp operations.",
+    "gseDesc": "Ground support equipment fleet for ramp operations. Sections 1–8 of the Operating Specifications annexed to the CESEA-021 certificate.",
     "gseBullets": [
       "Towing, push-back and aircraft positioning",
       "External power (GPU), air conditioning (ACU) and pneumatic start (ASU)",
@@ -85,7 +62,7 @@
       "Authority-approved products"
     ],
     "obfTitle": "Fixed Base Operator (FBO)",
-    "obfDesc": "Full service within a space assigned at the airport, for general, corporate and private aviation.",
+    "obfDesc": "Full service within a space assigned at the airport, for general, corporate and private aviation. Sections 1, 4, 6 and 7.",
     "obfBullets": [
       "Dispatch and flight following (121/135)",
       "Parking guidance",
@@ -199,35 +176,59 @@
   },
   "habilitations": {
     "label": "RAV 111 HABILITATIONS",
-    "lead": "We operate under the categories set out in the Operating Specifications annexed to our CESEA-021 certificate.",
+    "lead": "JMC operates under INAC authorisation (certificate CESEA-021) under Venezuelan Aeronautical Regulation 111, which authorises specialised airport services operators in five categories.",
+    "leadHeld": "JMC operates under INAC authorisation (certificate CESEA-021) under Venezuelan Aeronautical Regulation 111, with the five habilitation categories set out in the Operating Specifications annexed to the certificate.",
+    "link": "See the scope and the evidence",
+    "title": "The five habilitation categories of RAV 111",
+    "intro": "RAV 111 authorises specialised airport services operators in five categories. JMC operates under INAC certificate CESEA-021; the authorised sections are set out in the Operating Specifications annexed to the certificate.",
     "ramp": {
-      "title": "Ground support equipment on the apron",
+      "title": "Ground Support Equipment on the Apron",
+      "summary": "Towing, push-back, external power, pneumatic start and cargo handling on the apron.",
       "sections": "Sections 1–8",
-      "scope": "Towing, push-back and aircraft positioning. External power, air conditioning and pneumatic start supply. Loading, unloading and internal transfer of baggage, cargo and mail. Toilet service and potable water."
+      "bullets": [
+        "Towing, push-back and aircraft positioning.",
+        "External power (GPU), air conditioning and pneumatic start supply (ASU).",
+        "Loading, unloading and internal transfer of baggage, cargo and mail between the aircraft and the terminals.",
+        "Toilet service (water service) and potable water supply."
+      ]
     },
     "cargo": {
-      "title": "Cargo and mail warehouses and terminals",
-      "sections": "To be confirmed",
-      "scope": "Receipt, weighing, cubicature and handling. Temporary storage in airport depots. Preparation of pallets and ULD containers, in coordination with RAV 110 on dangerous goods."
+      "title": "Cargo and Mail Warehouses and Terminals",
+      "summary": "Receipt, weighing, cubicature, storage and ULD preparation.",
+      "bullets": [
+        "Receipt, weighing, cubicature and handling of physical cargo and mail.",
+        "Temporary storage in airport depots, national or under nationalisation.",
+        "Preparation of pallets or air cargo containers (ULD).",
+        "Mandatory coordination with the dangerous goods regulations (RAV 110)."
+      ]
     },
     "catering": {
-      "title": "Catering supply (food and beverages)",
-      "sections": "To be confirmed",
-      "scope": "Preparation, preservation and transport of provisions to the cabin door, with authorised high-load catering trucks."
+      "title": "Catering Supply (Food and Beverages)",
+      "summary": "Provisions to the cabin door with authorised high-load catering trucks.",
+      "bullets": [
+        "Hygienic handling and preservation of food under national health regulations.",
+        "Operation of authorised high-load catering trucks that couple safely to the cabin doors on the apron."
+      ]
     },
     "fbo": {
-      "title": "Fixed base operator (FBO)",
+      "title": "Fixed Base Operator (FBO)",
+      "summary": "Landing permits, flight plans, fuelling and aircraft custody.",
       "sections": "Sections 1, 4, 6 and 7",
-      "scope": "Full service for general, corporate and private aviation within a space assigned at the airport. Crew and passenger reception, landing permits, flight plans and technical dispatch. Fuel coordination, quick turnaround and aircraft custody."
+      "bullets": [
+        "Reception of crews and executive passengers (VIP lounges).",
+        "Landing permits, flight plans and technical dispatch.",
+        "Internal coordination of fuel, quick turnaround and aircraft custody in assigned hangars or ramp areas."
+      ]
     },
     "avsec": {
-      "title": "Aviation security (AVSEC)",
-      "sections": "To be confirmed",
-      "scope": "Screening of passengers, crew and hand and hold baggage. Custody and surveillance of aircraft parked on the apron. Access control to security restricted areas (ZRS), under RAV 107 and RAV 108."
-    },
-    "title": "The RAV 111 categories we are authorised for",
-    "intro": "Venezuelan Aeronautical Regulation 111 authorises specialised airport services operators in five categories. These are the ones JMC holds, with the sections set out in the Operating Specifications annexed to its certificate.",
-    "link": "See the habilitations"
+      "title": "Aviation Security (AVSEC)",
+      "summary": "Passenger and baggage screening, aircraft custody on the apron and ZRS access control.",
+      "bullets": [
+        "Screening of passengers, crew and hand and hold baggage (X-ray and metal detector arches).",
+        "Custody and surveillance of aircraft parked on the apron.",
+        "Access control to the airport security restricted areas (ZRS)."
+      ]
+    }
   },
   "quote": {
     "title": "Coordinate an operation",
@@ -310,7 +311,7 @@
     "heroTitle": "Ground support for operations in Maiquetía and Valencia.",
     "heroSubtitle": "Airport services for aircraft, passengers, baggage and cargo, in narrow-body, wide-body and executive aviation.",
     "taskHeading": "What does your operation require?",
-    "taskIntro": "Five service families. Review the scope and the included tasks of each one.",
+    "taskIntro": "Five service families, performed under INAC authorisation (CESEA-021). Review the scope and the included tasks of each one.",
     "openCatalog": "Request a quote",
     "actionGse": "Quote GSE",
     "actionAircraftCare": "Quote aircraft care",

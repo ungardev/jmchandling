@@ -15,29 +15,6 @@
     "ctaPrimary": "Coordinar una operación",
     "ctaSecondary": "Ver capacidades"
   },
-  "cards": {
-    "label": "Capacidades operativas",
-    "item1": {
-      "title": "Equipos de apoyo en plataforma",
-      "text": "Empuje, remolque, energía externa, aire acondicionado y arranque neumático, carga y traslado de equipaje."
-    },
-    "item2": {
-      "title": "Cuidado de aeronaves",
-      "text": "Limpieza interior y exterior, con desinfección y desinsectación certificadas."
-    },
-    "item3": {
-      "title": "Operador de base fija",
-      "text": "Despacho, permisos de aterrizaje, resguardo de la aeronave y atención a la aviación corporativa."
-    },
-    "item4": {
-      "title": "Pasajeros y servicios especiales",
-      "text": "Check-in, embarque, asistencia PRM, menores sin acompañante y servicio a la tripulación."
-    },
-    "item5": {
-      "title": "Mantenimiento de equipos GSE",
-      "text": "Taller propio: mantenimiento preventivo y correctivo de toda la flota."
-    }
-  },
   "services": {
     "families": {
       "rampTitle": "Plataforma y GSE",
@@ -52,7 +29,7 @@
       "maintenanceDesc": "Soporte preventivo y correctivo para mantener la flota disponible y segura."
     },
     "gseTitle": "Equipos de Apoyo Terrestre (GSE)",
-    "gseDesc": "Flota de equipos de apoyo para operaciones en plataforma.",
+    "gseDesc": "Flota de equipos de apoyo para operaciones en plataforma. Secciones 1–8 de las Especificaciones para las Operaciones anexas al certificado CESEA-021.",
     "gseBullets": [
       "Remolque, empuje y posicionamiento de aeronaves",
       "Energía externa (GPU), aire acondicionado (ACU) y arranque neumático (ASU)",
@@ -85,7 +62,7 @@
       "Productos aprobados por autoridades"
     ],
     "obfTitle": "Operador de Base Fija (OBF)",
-    "obfDesc": "Servicios integrales dentro de un espacio asignado en el aeropuerto, para aviación general, corporativa y privada.",
+    "obfDesc": "Servicios integrales dentro de un espacio asignado en el aeropuerto, para aviación general, corporativa y privada. Secciones 1, 4, 6 y 7.",
     "obfBullets": [
       "Despacho y seguimiento de vuelo (121/135)",
       "Guía de estacionamiento",
@@ -199,35 +176,59 @@
   },
   "habilitations": {
     "label": "HABILITACIONES RAV 111",
-    "lead": "Operamos bajo las categorías que constan en las Especificaciones para las Operaciones anexas a nuestro certificado CESEA-021.",
+    "lead": "JMC opera con habilitación del INAC (certificado CESEA-021) bajo la Regulación Aeronáutica Venezolana 111, que habilita a los operadores de servicios especializados aeroportuarios en cinco categorías.",
+    "leadHeld": "JMC opera con habilitación del INAC (certificado CESEA-021) bajo la Regulación Aeronáutica Venezolana 111, con las cinco categorías de habilitación que constan en las Especificaciones para las Operaciones anexas al certificado.",
+    "link": "Ver el alcance y la evidencia",
+    "title": "Las cinco categorías de habilitación de la RAV 111",
+    "intro": "La RAV 111 habilita a los operadores de servicios especializados aeroportuarios en cinco categorías. JMC opera con el certificado CESEA-021 del INAC; las secciones habilitadas constan en las Especificaciones para las Operaciones anexas al certificado.",
     "ramp": {
-      "title": "Equipos de apoyo terrestre en plataforma",
+      "title": "Equipos de Apoyo Terrestre en Plataforma",
+      "summary": "Remolque, empuje, energía externa, arranque neumático y carga en plataforma.",
       "sections": "Secciones 1–8",
-      "scope": "Remolque, empuje y posicionamiento de aeronaves. Suministro de energía externa, aire acondicionado y arranque neumático. Carga, descarga y traslado de equipaje, carga y correo. Drenaje de sanitarios y suministro de agua potable."
+      "bullets": [
+        "Remolque, empuje (push-back) y posicionamiento de aeronaves.",
+        "Suministro de energía externa (GPU), aire acondicionado y neumático de arranque (ASU).",
+        "Carga, descarga y traslado interno de equipajes, carga y correo entre la aeronave y las terminales.",
+        "Drenaje y servicio de lavatorios (water service) y suministro de agua potable."
+      ]
     },
     "cargo": {
-      "title": "Almacenes y terminales de carga y correo",
-      "sections": "Por confirmar",
-      "scope": "Recepción, pesaje, cubicaje y manipulación. Almacenamiento temporal en depósitos aeroportuarios. Preparación de palets y contenedores aéreos (ULD), en coordinación con la RAV 110 de mercancías peligrosas."
+      "title": "Almacenes y Terminales de Almacenamiento de Carga y Correo",
+      "summary": "Recepción, pesaje, cubicaje, almacenamiento y preparación de ULD.",
+      "bullets": [
+        "Recepción, pesaje, cubicaje y manipulación de carga física y correo.",
+        "Almacenamiento temporal en depósitos aeroportuarios, nacionales o de nacionalización.",
+        "Preparación de palets o contenedores aéreos (ULD).",
+        "Coordinación obligatoria con la normativa de mercancías peligrosas (RAV 110)."
+      ]
     },
     "catering": {
-      "title": "Suministro de alimentos y bebidas",
-      "sections": "Por confirmar",
-      "scope": "Preparación, conservación y transporte de provisiones hasta la puerta de la cabina, con camiones comisariato de altura autorizados."
+      "title": "Suministro de Alimentos y Bebidas",
+      "summary": "Provisiones a la puerta de cabina con camiones comisariato de altura.",
+      "bullets": [
+        "Manejo higiénico y conservación de alimentos según las normativas sanitarias nacionales.",
+        "Operación de camiones comisariato de altura (high-loaders) autorizados para acoplarse a las puertas de la cabina."
+      ]
     },
     "fbo": {
-      "title": "Operador de base fija (FBO)",
+      "title": "Operador de Base Fija (FBO)",
+      "summary": "Permisos de aterrizaje, planes de vuelo, combustible y resguardo de aeronave.",
       "sections": "Secciones 1, 4, 6 y 7",
-      "scope": "Atención integral a la aviación general, corporativa y privada dentro de un espacio asignado en el aeropuerto. Recepción de tripulaciones y pasajeros, permisos de aterrizaje, planes de vuelo y despacho técnico. Coordinación de combustible, limpieza rápida y resguardo de la aeronave."
+      "bullets": [
+        "Atención y recepción de tripulaciones y pasajeros ejecutivos (salones VIP).",
+        "Gestión de permisos de aterrizaje, planes de vuelo y despacho técnico.",
+        "Coordinación interna de combustible, limpieza rápida y resguardo de la aeronave en hangares o rampas asignadas."
+      ]
     },
     "avsec": {
-      "title": "Seguridad de la aviación civil (AVSEC)",
-      "sections": "Por confirmar",
-      "scope": "Inspección de pasajeros, tripulaciones y equipajes de mano y bodega. Custodia y vigilancia de aeronaves estacionadas en rampa. Control de acceso a las zonas restringidas de seguridad (ZRS), conforme a la RAV 107 y la RAV 108."
-    },
-    "title": "Las categorías de la RAV 111 en las que estamos habilitados",
-    "intro": "La Regulación Aeronáutica Venezolana 111 habilita a los operadores de servicios especializados aeroportuarios en cinco categorías. Estas son las que JMC tiene, con las secciones que constan en las Especificaciones para las Operaciones anexas a su certificado.",
-    "link": "Ver las habilitaciones"
+      "title": "Seguridad de la Aviación Civil (AVSEC)",
+      "summary": "Inspección de pasajeros y equipajes, custodia en rampa y acceso a las ZRS.",
+      "bullets": [
+        "Inspección de pasajeros, tripulaciones y equipajes de mano y bodega (Rayos X y arcos detectores).",
+        "Custodia y vigilancia de aeronaves estacionadas en rampa.",
+        "Control de acceso a las zonas restringidas de seguridad (ZRS) del aeropuerto."
+      ]
+    }
   },
   "quote": {
     "title": "Coordinar una operación",
@@ -310,7 +311,7 @@
     "heroTitle": "Apoyo en tierra para operar en Maiquetía y Valencia.",
     "heroSubtitle": "Servicios aeroportuarios para aeronaves, pasajeros, equipaje y carga, en fuselaje estrecho, ancho y aviación ejecutiva.",
     "taskHeading": "¿Qué requiere su operación?",
-    "taskIntro": "Cinco familias de servicio. Consulte el alcance y las tareas incluidas de cada una.",
+    "taskIntro": "Cinco familias de servicio, ejecutadas bajo la habilitación INAC (CESEA-021). Consulte el alcance y las tareas incluidas de cada una.",
     "openCatalog": "Solicitar cotización",
     "actionGse": "Cotizar GSE",
     "actionAircraftCare": "Cotizar cuidado de aeronaves",
