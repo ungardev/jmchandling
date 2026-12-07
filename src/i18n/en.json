@@ -176,12 +176,10 @@
   },
   "habilitations": {
     "label": "RAV 111 HABILITATIONS",
-    "lead": "JMC operates under INAC authorisation (certificate CESEA-021) under Venezuelan Aeronautical Regulation 111, which authorises specialised airport services operators in five categories.",
-    "leadHeld": "JMC operates under INAC authorisation (certificate CESEA-021) under Venezuelan Aeronautical Regulation 111, with the five habilitation categories set out in the Operating Specifications annexed to the certificate.",
-    "link": "See the scope and the evidence",
     "title": "The five habilitation categories of RAV 111",
     "intro": "RAV 111 authorises specialised airport services operators in five categories. JMC operates under INAC certificate CESEA-021; the authorised sections are set out in the Operating Specifications annexed to the certificate.",
     "ramp": {
+      "label": "Ground support on the apron",
       "title": "Ground Support Equipment on the Apron",
       "summary": "Towing, push-back, external power, pneumatic start and cargo handling on the apron.",
       "sections": "Sections 1–8",
@@ -193,6 +191,7 @@
       ]
     },
     "cargo": {
+      "label": "Cargo and mail warehousing",
       "title": "Cargo and Mail Warehouses and Terminals",
       "summary": "Receipt, weighing, cubicature, storage and ULD preparation.",
       "bullets": [
@@ -203,6 +202,7 @@
       ]
     },
     "catering": {
+      "label": "Air catering",
       "title": "Catering Supply (Food and Beverages)",
       "summary": "Provisions to the cabin door with authorised high-load catering trucks.",
       "bullets": [
@@ -211,6 +211,7 @@
       ]
     },
     "fbo": {
+      "label": "Fixed base operator (FBO)",
       "title": "Fixed Base Operator (FBO)",
       "summary": "Landing permits, flight plans, fuelling and aircraft custody.",
       "sections": "Sections 1, 4, 6 and 7",
@@ -221,6 +222,7 @@
       ]
     },
     "avsec": {
+      "label": "Aviation security",
       "title": "Aviation Security (AVSEC)",
       "summary": "Passenger and baggage screening, aircraft custody on the apron and ZRS access control.",
       "bullets": [
@@ -228,7 +230,9 @@
         "Custody and surveillance of aircraft parked on the apron.",
         "Access control to the airport security restricted areas (ZRS)."
       ]
-    }
+    },
+    "labelHeld": "Our RAV 111 habilitations",
+    "introHeld": "RAV 111 authorises specialised airport services operators in five categories. JMC holds all five, with the sections set out in the Operating Specifications annexed to its CESEA-021 certificate."
   },
   "quote": {
     "title": "Coordinate an operation",

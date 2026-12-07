@@ -25,7 +25,9 @@ export type HabilitationIcon = 'forklift' | 'warehouse' | 'utensils' | 'briefcas
 
 export interface Habilitation {
   key: string;
-  /** Nombre oficial de la categoria en la RAV 111. */
+  /** Etiqueta corta: dos lineas como maximo, para la banda. */
+  labelKey: string;
+  /** Nombre oficial de la categoria en la RAV 111 (pagina de la empresa). */
   titleKey: string;
   /** Una linea: lo que la habilitacion autoriza, para la banda. */
   summaryKey: string;
@@ -46,6 +48,7 @@ export const habilitationClaim: HabilitationClaim = 'framework';
 export const habilitations: Habilitation[] = [
   {
     key: 'ramp',
+    labelKey: 'habilitations.ramp.label',
     titleKey: 'habilitations.ramp.title',
     summaryKey: 'habilitations.ramp.summary',
     bulletsKey: 'habilitations.ramp.bullets',
@@ -54,6 +57,7 @@ export const habilitations: Habilitation[] = [
   },
   {
     key: 'cargo',
+    labelKey: 'habilitations.cargo.label',
     titleKey: 'habilitations.cargo.title',
     summaryKey: 'habilitations.cargo.summary',
     bulletsKey: 'habilitations.cargo.bullets',
@@ -61,6 +65,7 @@ export const habilitations: Habilitation[] = [
   },
   {
     key: 'catering',
+    labelKey: 'habilitations.catering.label',
     titleKey: 'habilitations.catering.title',
     summaryKey: 'habilitations.catering.summary',
     bulletsKey: 'habilitations.catering.bullets',
@@ -68,6 +73,7 @@ export const habilitations: Habilitation[] = [
   },
   {
     key: 'fbo',
+    labelKey: 'habilitations.fbo.label',
     titleKey: 'habilitations.fbo.title',
     summaryKey: 'habilitations.fbo.summary',
     bulletsKey: 'habilitations.fbo.bullets',
@@ -76,6 +82,7 @@ export const habilitations: Habilitation[] = [
   },
   {
     key: 'avsec',
+    labelKey: 'habilitations.avsec.label',
     titleKey: 'habilitations.avsec.title',
     summaryKey: 'habilitations.avsec.summary',
     bulletsKey: 'habilitations.avsec.bullets',

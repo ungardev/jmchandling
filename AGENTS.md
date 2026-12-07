@@ -123,10 +123,13 @@ Seguridad → CTA.
 
 `src/components/home/HeroCards.astro` — las cinco categorias de habilitacion
 de la RAV 111 con icono y una linea de texto, entre el hero y la cinta de
-aliados. Es el marco legal en el que opera JMC; el alcance completo de cada
-categoria esta en `/es/sobre-jmc#habilitaciones`, a donde lleva el unico
-enlace de la banda.
+aliados.
 
+- **Sin cabecera**: ni titulo, ni parrafo, ni cita de la Gaceta Oficial. La
+  banda es una franja, no un bloque de texto. El marco legal vive donde tiene
+  respaldo: las credenciales con su vigencia en la banda de seguridad y el
+  alcance integro de cada categoria en `/es/sobre-jmc#habilitaciones`. El
+  nombre accesible va en `aria-label`.
 - **Sin fondo propio, sin radio y sin sombra**: la estructura la da el filete
   superior, igual que en la retícula de equipos. Un cuadro redondeado con
   sombra es exactamente el patrón que este sitio no usa.
@@ -141,12 +144,13 @@ enlace de la banda.
 - **Una linea aqui, el alcance completo alla**: la banda lleva el resumen
   (`habilitations.<clave>.summary`) y la pagina de la empresa las viñetas
   completas (`habilitations.<clave>.bullets`). Nunca el mismo texto dos veces.
-- Encabezado con **eyebrow**, no con H2: el eyebrow lleva el estandar (el dato
-  que informa) y un H2 competiria con "¿Que requiere su operacion?" del
-  acordeon, a una pantalla de distancia.
-- **Un solo enlace** al final de la banda. La banda de seguridad enlaza a
-  `#autorizacion` (las credenciales y sus escaneos) y esta a `#habilitaciones`
-  (las categorias): dos destinos distintos, nunca el mismo CTA dos veces.
+- **Etiqueta corta en la banda, nombre oficial en el registro**: la banda usa
+  `habilitations.<clave>.label` (dos lineas como maximo) y la pagina de la
+  empresa `habilitations.<clave>.title` (la denominacion de la RAV 111). El
+  nombre oficial no se pierde: cambia de sitio segun el espacio disponible.
+- **`min-h-14` en el titulo** reserva dos lineas: aunque una etiqueta ocupe
+  una y otra dos, los cinco resumenes arrancan en la misma linea base. Sin
+  esa reserva la franja queda despareja.
 
 Deep-link targets that must keep resolving:
 - Service families on the home page: `#ramp-gse`, `#aircraft-care`,
