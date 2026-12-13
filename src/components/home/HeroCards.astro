@@ -35,36 +35,44 @@ const ariaKey = habilitationClaim === 'held' ? 'habilitations.labelHeld' : 'habi
 <!-- Banda de habilitaciones: las cinco categorias de la RAV 111 con icono y
      una linea de texto, entre el hero y la cinta de aliados.
 
-     Sin cabecera: ni titulo, ni parrafo, ni cita. La banda es una franja y
-     el marco legal vive donde tiene respaldo —las credenciales con su
-     vigencia en la banda de seguridad y el alcance integro de cada categoria
-     en la pagina de la empresa. El nombre accesible va en aria-label.
+     La banda toma el color del hero (cargo-deep, el mismo de la cabecera) y
+     las tarjetas alternan blanco y cargo-ink: los tres tonos del hero
+     repartidos, para que la franja se lea como parte de la primera pantalla y
+     no como una losa clara pegada debajo.
 
-     Sin fondo propio, sin radio y sin sombra: la estructura la da el filete
-     superior, igual que en la reticula de equipos. Los iconos son SVG inline
-     (0 kB de JavaScript) y van marcados como decorativos: el texto ya dice
-     lo mismo y repetirlo seria redundancia para el lector de pantalla.
+     Los bloques no tienen radio, sombra ni borde: son campos de color plano y
+     sus cantos rectos son la estructura. El separador entre bloques es la
+     propia banda.
+
+     Sin cabecera: ni titulo, ni parrafo, ni cita. El marco legal vive donde
+     tiene respaldo —las credenciales con su vigencia en la banda de seguridad
+     y el alcance integro de cada categoria en la pagina de la empresa. El
+     nombre accesible va en aria-label.
+
+     Los iconos son SVG inline (0 kB de JavaScript) y van marcados como
+     decorativos: el texto ya dice lo mismo y repetirlo seria redundancia
+     para el lector de pantalla.
 
      min-h-14 en el titulo reserva dos lineas: aunque una etiqueta ocupe una
      y otra dos, los cinco resumenes arrancan en la misma linea base. -->
-<section aria-label={t(ariaKey)} class="bg-cargo-mist py-10 md:py-14">
+<section aria-label={t(ariaKey)} class="bg-cargo-deep py-10 md:py-14">
   <div class="container-max">
-    <ul class="reveal grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+    <ul class="reveal grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
       {
-        habilitations.map((habilitation) => {
+        habilitations.map((habilitation, index) => {
           const Icon = icons[habilitation.icon];
+          const isLight = index % 2 === 0;
           return (
-            <li class="border-t border-cargo-deep/20 pt-5">
+            <li class={`p-5 ${isLight ? 'bg-cargo-white' : 'bg-cargo-ink'}`}>
               <div class="flex items-start gap-3">
-                <Icon class="h-8 w-8 shrink-0 text-cargo-deep" />
+                <Icon class={`h-8 w-8 shrink-0 ${isLight ? 'text-cargo-deep' : 'text-cargo-light'}`} />
                 <div>
-                  <h3 class="type-h3 min-h-14 text-cargo-deep">{t(habilitation.labelKey)}</h3>
-                  <p class="type-meta mt-2 text-cargo-ink/75">{t(habilitation.summaryKey)}</p>
-                  {habilitationClaim === 'held' && habilitation.sectionsKey && (
-                    <p class="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-cargo-deep/70">
-                      {t(habilitation.sectionsKey)}
-                    </p>
-                  )}
+                  <h3 class={`type-h3 min-h-14 ${isLight ? 'text-cargo-deep' : 'text-cargo-white'}`}>
+                    {t(habilitation.labelKey)}
+                  </h3>
+                  <p class={`type-meta mt-2 ${isLight ? 'text-cargo-ink/75' : 'text-cargo-light'}`}>
+                    {t(habilitation.summaryKey)}
+                  </p>
                 </div>
               </div>
             </li>

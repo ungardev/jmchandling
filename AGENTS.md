@@ -125,14 +125,25 @@ Seguridad → CTA.
 de la RAV 111 con icono y una linea de texto, entre el hero y la cinta de
 aliados.
 
+- **La banda toma el color del hero**: `cargo-deep`, el mismo de la cabecera,
+  que al hacer scroll se funde con ella sin costura. Las tarjetas alternan
+  `cargo-white` (1, 3 y 5) y `cargo-ink` (2 y 4): los tres tonos del hero
+  repartidos, para que la franja se lea como parte de la primera pantalla y
+  no como una losa clara pegada debajo. El separador entre bloques es la
+  propia banda (`gap-2`).
+- **Excepcion al patron "cards with own background"**: los bloques **no
+  tienen radio, sombra ni borde**. Son campos de color plano y sus cantos
+  rectos son la estructura. Es deliberado (continuidad con el hero y
+  requisito del cliente) y no debe "corregirse" hacia tarjetas con sombra.
+- **Contraste por tipo de bloque**: sobre `cargo-white`, titulo `cargo-deep`
+  (11,49:1) y resumen `cargo-ink/75` (7,50:1). Sobre `cargo-ink`, titulo
+  `cargo-white` (16,88:1) y resumen `cargo-light` (11,38:1). Nunca
+  `cargo-emerald` como texto.
 - **Sin cabecera**: ni titulo, ni parrafo, ni cita de la Gaceta Oficial. La
   banda es una franja, no un bloque de texto. El marco legal vive donde tiene
   respaldo: las credenciales con su vigencia en la banda de seguridad y el
   alcance integro de cada categoria en `/es/sobre-jmc#habilitaciones`. El
   nombre accesible va en `aria-label`.
-- **Sin fondo propio, sin radio y sin sombra**: la estructura la da el filete
-  superior, igual que en la retícula de equipos. Un cuadro redondeado con
-  sombra es exactamente el patrón que este sitio no usa.
 - **Icono a la izquierda, texto a la derecha** (el titulo alineado con el
   centro optical del icono). En movil las cinco tarjetas se apilan, una tras
   otra, conservando el mismo esquema interno.
