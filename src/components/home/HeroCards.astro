@@ -36,9 +36,14 @@ const ariaKey = habilitationClaim === 'held' ? 'habilitations.labelHeld' : 'habi
      una linea de texto, entre el hero y la cinta de aliados.
 
      Es un campo de color continuo con el hero, no una losa aparte: el hero
-     termina en un velo de ink y la banda esta en ese mismo ink. Sin bloques,
-     sin radio y sin sombra: la estructura la da el filete, como en la banda
-     de credenciales.
+     termina en un velo de cargo-deep y la banda esta en ese mismo deep, el
+     color de la cabecera. Sin bloques, sin radio y sin sombra: la estructura
+     la da el filete, como en la banda de credenciales.
+
+     El campo es SOLIDO hasta su borde inferior: contra la cinta blanca de
+     aliados hay una arista limpia, no un difuminado. El sitio no difumina
+     hacia blanco en ningun punto, y un degradado largo entre ink y blanco
+     estira los tonos medios desaturados: una franja gris sucia.
 
      Sin padding superior: los filetes caen en el borde inferior del hero,
      que es justo donde la foto termina de disolverse en ink. La banda no
@@ -50,11 +55,10 @@ const ariaKey = habilitationClaim === 'held' ? 'habilitations.labelHeld' : 'habi
      El icono va arriba del texto: asi el titulo y el resumen ocupan todo el
      ancho de la columna y no se parten en tres lineas cortas.
 
-     Abajo, un velo a blanco disuelve la banda en la cinta de aliados.
      -->
 <section
   aria-label={t(ariaKey)}
-  class="relative bg-cargo-ink pb-12 pt-0 md:pb-14 lg:pb-16"
+  class="bg-cargo-deep pb-12 pt-0 md:pb-14 lg:pb-16"
 >
   <div class="container-max">
     <ul class="reveal-static grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
@@ -78,11 +82,4 @@ const ariaKey = habilitationClaim === 'held' ? 'habilitations.labelHeld' : 'habi
     </ul>
   </div>
 
-  <!-- Velo inferior: la banda se disuelve en el blanco de la cinta de
-       aliados. Empieza justo donde terminan las tarjetas (el padding inferior
-       es su alto), asi que ningun texto queda sobre la parte clara. -->
-  <div
-    class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-cargo-white to-transparent md:h-14 lg:h-16"
-    aria-hidden="true"
-  ></div>
 </section>

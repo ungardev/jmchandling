@@ -126,9 +126,13 @@ de la RAV 111 con icono y una linea de texto, entre el hero y la cinta de
 aliados.
 
 - **Es un campo continuo con el hero, no una losa aparte**: la banda esta en
-  `cargo-ink`, el mismo tono base del hero, y el hero termina en un velo de
-  ink. Sin bloques, sin radio y sin sombra: la estructura la da el filete
-  (`border-cargo-light/20`), como en la banda de credenciales.
+  `cargo-deep`, el color de la cabecera, y el hero termina en un velo del
+  mismo tono. Sin bloques, sin radio y sin sombra: la estructura la da el
+  filete (`border-cargo-light/20`), como en la banda de credenciales.
+- **El campo es solido hasta su borde inferior**: contra la cinta blanca de
+  aliados hay una arista limpia, no un difuminado. Por eso la cabecera, al
+  hacer scroll, se funde con la banda (mismo color) en vez de recortarse
+  contra ella.
 - **Icono arriba, texto abajo**: asi el titulo y el resumen ocupan todo el
   ancho de la columna. Con el icono al lado, el texto se parte en tres lineas
   cortas y la franja se ve apretada.
@@ -169,22 +173,22 @@ aliados.
 ### Margenes del hero y de la banda (una sola escala)
 
 El margen del hero y el de la banda **no se suman**: son el mismo numero, y
-ese numero es tambien el alto del velo.
+ese numero es el del aire sobre y bajo las tarjetas.
 
 | Elemento | Valor |
 |---|---|
 | Hero · padding inferior (el aire bajo el CTA) | `pb-12 md:pb-14 lg:pb-16` |
 | Banda · padding superior | **0** — sus filetes caen en el borde inferior del hero, que es donde la foto termina de disolverse en ink |
 | Banda · padding inferior | `pb-12 md:pb-14 lg:pb-16` |
-| Banda · velo a blanco | `h-12 md:h-14 lg:h-16` |
 
 Consecuencias que no se deben deshacer:
 - El unico aire entre el CTA y los filetes es el padding del hero. La banda
   no "empieza con un margen": empieza con una linea.
 - El aire bajo las tarjetas tiene la misma medida que el de arriba: el campo
   oscuro queda simétrico.
-- **El padding inferior de la banda es exactamente el alto del velo**, asi que
-  ningun texto queda sobre la parte clara.
+- El padding inferior de la banda tiene la misma medida que el del hero: el
+  campo oscuro queda simetrico, el mismo aire sobre las tarjetas que bajo
+  ellas.
 - Como el `<ul>` de las tarjetas empieza en el pliegue, su linea de tiempo de
   vista arranca en `entry 0%`: el texto nunca se ve atenuado en el primer
   pintado.
@@ -196,8 +200,13 @@ La home no pega secciones: las disuelve. Los dos velos son el mecanismo y
 
 | Velo | Donde | Que hace |
 |---|---|---|
-| Hero → banda | `Hero.astro`, capa inferior `h-40 bg-gradient-to-t from-cargo-ink to-transparent` | El borde inferior del hero es ink en todo el ancho. Sin el, el corte contra la banda es irregular: la foto se ve en la esquina inferior derecha (el velo horizontal llega a `ink/25`) |
-| Banda → aliados | `HeroCards.astro`, capa inferior `h-12 md:h-14 lg:h-16 bg-gradient-to-t from-cargo-white to-transparent` | La banda se disuelve en el blanco de la cinta de aliados. Su padding inferior es exactamente el alto del velo, asi que ningun texto queda sobre la parte clara. **No alargar el velo**: entre ink y blanco hay un salto de luminancia enorme y un degradado largo estira los tonos medios desaturados —una franja gris sucia— sobre muchisima pantalla. Por debajo de ~48 px deja de leerse como disolucion y empieza a leerse como borde difuminado |
+| Hero → banda | `Hero.astro`, capa inferior `h-40 bg-gradient-to-t from-cargo-deep to-transparent` | Disuelve la foto en `cargo-deep`, el mismo tono de la banda: hero y banda son un unico campo continuo, sin costura. Sin el, el borde inferior del hero es ink a la izquierda pero foto a la derecha (el velo horizontal llega a `ink/25`) y el corte contra la banda queda irregular |
+
+**La banda no difumina hacia blanco.** Termina en un campo `cargo-deep` solido y
+contra la cinta blanca de aliados hay una arista limpia, como en las otras
+separaciones de la home. El sitio no difumina hacia blanco en ningun punto, y
+un degradado largo entre ink y blanco estira los tonos medios desaturados: una
+franja gris sucia sobre muchisima pantalla.
 
 Deep-link targets that must keep resolving:
 - Service families on the home page: `#ramp-gse`, `#aircraft-care`,

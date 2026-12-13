@@ -48,12 +48,13 @@ const tall = heroGseRamp.sets.tall;
       class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-cargo-ink/80 via-cargo-ink/40 to-transparent"
       aria-hidden="true"
     ></div>
-    <!-- Velo inferior: disuelve la foto en ink. Sin el, el borde inferior del
-         hero es ink a la izquierda pero foto a la derecha (el velo horizontal
-         llega a ink/25) y el corte contra la banda de habilitaciones queda
-         irregular. Con el, el hero y la banda son un unico campo continuo. -->
+    <!-- Velo inferior: disuelve la foto en cargo-deep, el mismo tono que la
+         banda de habilitaciones. Sin el, el borde inferior del hero es ink a
+         la izquierda pero foto a la derecha (el velo horizontal llega a
+         ink/25) y el corte contra la banda queda irregular. Con el, el hero y
+         la banda son un unico campo continuo y sin costura. -->
     <div
-      class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-cargo-ink to-transparent"
+      class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-cargo-deep to-transparent"
       aria-hidden="true"
     ></div>
   </figure>
