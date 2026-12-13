@@ -40,6 +40,13 @@ const ariaKey = habilitationClaim === 'held' ? 'habilitations.labelHeld' : 'habi
      sin radio y sin sombra: la estructura la da el filete, como en la banda
      de credenciales.
 
+     Sin padding superior: los filetes caen en el borde inferior del hero,
+     que es justo donde la foto termina de disolverse en ink. La banda no
+     arranca con un margen, arranca con una linea. El margen del hero (su
+     padding inferior) es el unico aire entre el CTA y los filetes, y el de
+     la banda, por debajo, tiene la misma medida: el campo oscuro queda
+     simétrico. Los dos margins comparten escala con el alto del velo.
+
      El icono va arriba del texto: asi el titulo y el resumen ocupan todo el
      ancho de la columna y no se parten en tres lineas cortas.
 
@@ -47,7 +54,7 @@ const ariaKey = habilitationClaim === 'held' ? 'habilitations.labelHeld' : 'habi
      -->
 <section
   aria-label={t(ariaKey)}
-  class="relative bg-cargo-ink pb-16 pt-10 md:pb-20 md:pt-14"
+  class="relative bg-cargo-ink pb-12 pt-0 md:pb-14 lg:pb-16"
 >
   <div class="container-max">
     <ul class="reveal-static grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
@@ -75,7 +82,7 @@ const ariaKey = habilitationClaim === 'held' ? 'habilitations.labelHeld' : 'habi
        aliados. Empieza justo donde terminan las tarjetas (el padding inferior
        es su alto), asi que ningun texto queda sobre la parte clara. -->
   <div
-    class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-cargo-white to-transparent"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-cargo-white to-transparent md:h-14 lg:h-16"
     aria-hidden="true"
   ></div>
 </section>

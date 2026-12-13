@@ -135,6 +135,9 @@ aliados.
 - **Colores con el criterio de la banda de credenciales**: sobre ink, titulo
   `cargo-white` (16,88:1), resumen `cargo-white/75` (10,13:1) e icono
   `cargo-light` (11,38:1). Nunca `cargo-emerald` como texto.
+- **Sin padding superior**: los filetes de las tarjetas caen en el borde
+  inferior del hero, que es donde la foto termina de disolverse en ink. La
+  banda no arranca con un margen, arranca con una linea.
 - **Sin cabecera**: ni titulo, ni parrafo, ni cita de la Gaceta Oficial. La
   banda es una franja, no un bloque de texto. El marco legal vive donde tiene
   respaldo: las credenciales con su vigencia en la banda de seguridad y el
@@ -163,6 +166,29 @@ aliados.
   brillo por debajo de `lg`; el revelado se queda para las pantallas grandes,
   donde la banda es una sola fila y el encendido ocurre de inmediato.
 
+### Margenes del hero y de la banda (una sola escala)
+
+El margen del hero y el de la banda **no se suman**: son el mismo numero, y
+ese numero es tambien el alto del velo.
+
+| Elemento | Valor |
+|---|---|
+| Hero · padding inferior (el aire bajo el CTA) | `pb-12 md:pb-14 lg:pb-16` |
+| Banda · padding superior | **0** — sus filetes caen en el borde inferior del hero, que es donde la foto termina de disolverse en ink |
+| Banda · padding inferior | `pb-12 md:pb-14 lg:pb-16` |
+| Banda · velo a blanco | `h-12 md:h-14 lg:h-16` |
+
+Consecuencias que no se deben deshacer:
+- El unico aire entre el CTA y los filetes es el padding del hero. La banda
+  no "empieza con un margen": empieza con una linea.
+- El aire bajo las tarjetas tiene la misma medida que el de arriba: el campo
+  oscuro queda simétrico.
+- **El padding inferior de la banda es exactamente el alto del velo**, asi que
+  ningun texto queda sobre la parte clara.
+- Como el `<ul>` de las tarjetas empieza en el pliegue, su linea de tiempo de
+  vista arranca en `entry 0%`: el texto nunca se ve atenuado en el primer
+  pintado.
+
 ### Transiciones de la home (velos, no cortes)
 
 La home no pega secciones: las disuelve. Los dos velos son el mecanismo y
@@ -171,7 +197,7 @@ La home no pega secciones: las disuelve. Los dos velos son el mecanismo y
 | Velo | Donde | Que hace |
 |---|---|---|
 | Hero → banda | `Hero.astro`, capa inferior `h-40 bg-gradient-to-t from-cargo-ink to-transparent` | El borde inferior del hero es ink en todo el ancho. Sin el, el corte contra la banda es irregular: la foto se ve en la esquina inferior derecha (el velo horizontal llega a `ink/25`) |
-| Banda → aliados | `HeroCards.astro`, capa inferior `h-16 bg-gradient-to-t from-cargo-white to-transparent` | La banda se disuelve en el blanco de la cinta de aliados. Su padding inferior es exactamente el alto del velo, asi que ningun texto queda sobre la parte clara. **No alargar el velo**: entre ink y blanco hay un salto de luminancia enorme y un degradado largo estira los tonos medios desaturados —una franja gris sucia— sobre muchisima pantalla. Por debajo de ~48 px deja de leerse como disolucion y empieza a leerse como borde difuminado |
+| Banda → aliados | `HeroCards.astro`, capa inferior `h-12 md:h-14 lg:h-16 bg-gradient-to-t from-cargo-white to-transparent` | La banda se disuelve en el blanco de la cinta de aliados. Su padding inferior es exactamente el alto del velo, asi que ningun texto queda sobre la parte clara. **No alargar el velo**: entre ink y blanco hay un salto de luminancia enorme y un degradado largo estira los tonos medios desaturados —una franja gris sucia— sobre muchisima pantalla. Por debajo de ~48 px deja de leerse como disolucion y empieza a leerse como borde difuminado |
 
 Deep-link targets that must keep resolving:
 - Service families on the home page: `#ramp-gse`, `#aircraft-care`,
