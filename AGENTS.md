@@ -155,6 +155,13 @@ aliados.
 - **`min-h-14` en el titulo** reserva dos lineas: aunque una etiqueta ocupe
   una y otra dos, los cinco resumenes arrancan en la misma linea base. Sin
   esa reserva la franja queda despareja.
+- **La banda usa `.reveal-static`, no `.reveal`**: es el unico elemento alto
+  que revela. En movil (cinco tarjetas apiladas) y en tableta (tres filas) la
+  linea de tiempo de vista reparte el encendido a lo largo de todo el
+  desplazamiento y el texto se ve atenuado —ademas desplazado— mientras se
+  scrollea. Con `.reveal-static` el contenido se muestra siempre a pleno
+  brillo por debajo de `lg`; el revelado se queda para las pantallas grandes,
+  donde la banda es una sola fila y el encendido ocurre de inmediato.
 
 ### Transiciones de la home (velos, no cortes)
 
@@ -164,7 +171,7 @@ La home no pega secciones: las disuelve. Los dos velos son el mecanismo y
 | Velo | Donde | Que hace |
 |---|---|---|
 | Hero → banda | `Hero.astro`, capa inferior `h-40 bg-gradient-to-t from-cargo-ink to-transparent` | El borde inferior del hero es ink en todo el ancho. Sin el, el corte contra la banda es irregular: la foto se ve en la esquina inferior derecha (el velo horizontal llega a `ink/25`) |
-| Banda → aliados | `HeroCards.astro`, capa inferior `h-32 bg-gradient-to-t from-cargo-white to-transparent` | La banda se disuelve en el blanco de la cinta de aliados. Su padding inferior es exactamente el alto del velo, asi que ningun texto queda sobre la parte clara |
+| Banda → aliados | `HeroCards.astro`, capa inferior `h-16 bg-gradient-to-t from-cargo-white to-transparent` | La banda se disuelve en el blanco de la cinta de aliados. Su padding inferior es exactamente el alto del velo, asi que ningun texto queda sobre la parte clara. **No alargar el velo**: entre ink y blanco hay un salto de luminancia enorme y un degradado largo estira los tonos medios desaturados —una franja gris sucia— sobre muchisima pantalla. Por debajo de ~48 px deja de leerse como disolucion y empieza a leerse como borde difuminado |
 
 Deep-link targets that must keep resolving:
 - Service families on the home page: `#ramp-gse`, `#aircraft-care`,

@@ -47,10 +47,10 @@ const ariaKey = habilitationClaim === 'held' ? 'habilitations.labelHeld' : 'habi
      -->
 <section
   aria-label={t(ariaKey)}
-  class="relative bg-cargo-ink pb-32 pt-10 md:pb-40 md:pt-14"
+  class="relative bg-cargo-ink pb-16 pt-10 md:pb-20 md:pt-14"
 >
   <div class="container-max">
-    <ul class="reveal grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+    <ul class="reveal-static grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
       {
         habilitations.map((habilitation) => {
           const Icon = icons[habilitation.icon];
@@ -75,7 +75,7 @@ const ariaKey = habilitationClaim === 'held' ? 'habilitations.labelHeld' : 'habi
        aliados. Empieza justo donde terminan las tarjetas (el padding inferior
        es su alto), asi que ningun texto queda sobre la parte clara. -->
   <div
-    class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-cargo-white to-transparent"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-cargo-white to-transparent"
     aria-hidden="true"
   ></div>
 </section>

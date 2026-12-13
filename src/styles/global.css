@@ -375,6 +375,30 @@
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
     }
+
+    /* Revelado sin atencion al desplazamiento en pantallas estrechas.
+
+       La banda de habilitaciones es el unico elemento alto que usa el
+       revelado: en movil son cinco tarjetas apiladas y en tableta tres
+       filas. Con la linea de tiempo de vista, el encendido se reparte a
+       lo largo de todo el recorrido de entrada y el texto se ve atenuado
+       —ademas desplazado 1.5rem— mientras se scrollea. Ahi el contenido
+       se muestra siempre a pleno brillo; el revelado se queda para las
+       pantallas grandes, donde la banda es una sola fila y el encendido
+       ocurre de inmediato. */
+    .reveal-static {
+      animation: jmc-reveal-up 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    @media (max-width: 1023px) {
+      .reveal-static {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
   }
 
   /* Parallax: la capa de medios es mas alta que su contenedor para que los
