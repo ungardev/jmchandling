@@ -125,28 +125,21 @@ Seguridad → CTA.
 de la RAV 111 con icono y una linea de texto, entre el hero y la cinta de
 aliados.
 
-- **La banda toma el color del hero**: `cargo-deep`, el mismo de la cabecera,
-  que al hacer scroll se funde con ella sin costura. Las tarjetas alternan
-  `cargo-white` (1, 3 y 5) y `cargo-ink` (2 y 4): los tres tonos del hero
-  repartidos, para que la franja se lea como parte de la primera pantalla y
-  no como una losa clara pegada debajo. El separador entre bloques es la
-  propia banda (`gap-2`).
-- **Excepcion al patron "cards with own background"**: los bloques **no
-  tienen radio, sombra ni borde**. Son campos de color plano y sus cantos
-  rectos son la estructura. Es deliberado (continuidad con el hero y
-  requisito del cliente) y no debe "corregirse" hacia tarjetas con sombra.
-- **Contraste por tipo de bloque**: sobre `cargo-white`, titulo `cargo-deep`
-  (11,49:1) y resumen `cargo-ink/75` (7,50:1). Sobre `cargo-ink`, titulo
-  `cargo-white` (16,88:1) y resumen `cargo-light` (11,38:1). Nunca
-  `cargo-emerald` como texto.
+- **Es un campo continuo con el hero, no una losa aparte**: la banda esta en
+  `cargo-ink`, el mismo tono base del hero, y el hero termina en un velo de
+  ink. Sin bloques, sin radio y sin sombra: la estructura la da el filete
+  (`border-cargo-light/20`), como en la banda de credenciales.
+- **Icono arriba, texto abajo**: asi el titulo y el resumen ocupan todo el
+  ancho de la columna. Con el icono al lado, el texto se parte en tres lineas
+  cortas y la franja se ve apretada.
+- **Colores con el criterio de la banda de credenciales**: sobre ink, titulo
+  `cargo-white` (16,88:1), resumen `cargo-white/75` (10,13:1) e icono
+  `cargo-light` (11,38:1). Nunca `cargo-emerald` como texto.
 - **Sin cabecera**: ni titulo, ni parrafo, ni cita de la Gaceta Oficial. La
   banda es una franja, no un bloque de texto. El marco legal vive donde tiene
   respaldo: las credenciales con su vigencia en la banda de seguridad y el
   alcance integro de cada categoria en `/es/sobre-jmc#habilitaciones`. El
   nombre accesible va en `aria-label`.
-- **Icono a la izquierda, texto a la derecha** (el titulo alineado con el
-  centro optical del icono). En movil las cinco tarjetas se apilan, una tras
-  otra, conservando el mismo esquema interno.
 - **Iconos SVG inline** en `src/components/ui/icons/`, adapted de Lucide
   (ISC License). Sin dependencia npm y sin fuente de iconos: 0 kB de JavaScript.
   Los iconos son decorativos (`aria-hidden`): el texto ya dice lo mismo.
@@ -162,6 +155,16 @@ aliados.
 - **`min-h-14` en el titulo** reserva dos lineas: aunque una etiqueta ocupe
   una y otra dos, los cinco resumenes arrancan en la misma linea base. Sin
   esa reserva la franja queda despareja.
+
+### Transiciones de la home (velos, no cortes)
+
+La home no pega secciones: las disuelve. Los dos velos son el mecanismo y
+**no se quitan** (no es "optimizacion", es el diseño de las transiciones):
+
+| Velo | Donde | Que hace |
+|---|---|---|
+| Hero → banda | `Hero.astro`, capa inferior `h-40 bg-gradient-to-t from-cargo-ink to-transparent` | El borde inferior del hero es ink en todo el ancho. Sin el, el corte contra la banda es irregular: la foto se ve en la esquina inferior derecha (el velo horizontal llega a `ink/25`) |
+| Banda → aliados | `HeroCards.astro`, capa inferior `h-32 bg-gradient-to-t from-cargo-white to-transparent` | La banda se disuelve en el blanco de la cinta de aliados. Su padding inferior es exactamente el alto del velo, asi que ningun texto queda sobre la parte clara |
 
 Deep-link targets that must keep resolving:
 - Service families on the home page: `#ramp-gse`, `#aircraft-care`,

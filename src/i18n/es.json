@@ -181,7 +181,7 @@
     "ramp": {
       "label": "Equipos de apoyo en plataforma",
       "title": "Equipos de Apoyo Terrestre en Plataforma",
-      "summary": "Remolque, empuje, energía externa y carga.",
+      "summary": "Remolque, empuje, energía externa, arranque neumático y carga.",
       "sections": "Secciones 1–8",
       "bullets": [
         "Remolque, empuje (push-back) y posicionamiento de aeronaves.",
@@ -193,7 +193,7 @@
     "cargo": {
       "label": "Almacenes de carga y correo",
       "title": "Almacenes y Terminales de Almacenamiento de Carga y Correo",
-      "summary": "Recepción, pesaje, cubicaje, almacén y ULD.",
+      "summary": "Recepción, pesaje, cubicaje, almacenamiento y preparación de ULD.",
       "bullets": [
         "Recepción, pesaje, cubicaje y manipulación de carga física y correo.",
         "Almacenamiento temporal en depósitos aeroportuarios, nacionales o de nacionalización.",
@@ -204,7 +204,7 @@
     "catering": {
       "label": "Comisariato aéreo",
       "title": "Suministro de Alimentos y Bebidas",
-      "summary": "Provisiones a la cabina con camiones de altura.",
+      "summary": "Provisiones a la puerta de cabina con camiones de altura.",
       "bullets": [
         "Manejo higiénico y conservación de alimentos según las normativas sanitarias nacionales.",
         "Operación de camiones comisariato de altura (high-loaders) autorizados para acoplarse a las puertas de la cabina."
@@ -213,7 +213,7 @@
     "fbo": {
       "label": "Operador de base fija (FBO)",
       "title": "Operador de Base Fija (FBO)",
-      "summary": "Permisos, planes de vuelo, combustible y resguardo.",
+      "summary": "Permisos de aterrizaje, planes de vuelo, combustible y resguardo.",
       "sections": "Secciones 1, 4, 6 y 7",
       "bullets": [
         "Atención y recepción de tripulaciones y pasajeros ejecutivos (salones VIP).",
@@ -224,7 +224,7 @@
     "avsec": {
       "label": "Seguridad de la aviación civil",
       "title": "Seguridad de la Aviación Civil (AVSEC)",
-      "summary": "Inspección de equipajes, custodia en rampa y ZRS.",
+      "summary": "Inspección de pasajeros y equipajes, custodia en rampa y ZRS.",
       "bullets": [
         "Inspección de pasajeros, tripulaciones y equipajes de mano y bodega (Rayos X y arcos detectores).",
         "Custodia y vigilancia de aeronaves estacionadas en rampa.",

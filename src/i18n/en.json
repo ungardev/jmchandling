@@ -181,7 +181,7 @@
     "ramp": {
       "label": "Ground support on the apron",
       "title": "Ground Support Equipment on the Apron",
-      "summary": "Towing, push-back, external power and cargo.",
+      "summary": "Towing, push-back, external power, pneumatic start and cargo.",
       "sections": "Sections 1–8",
       "bullets": [
         "Towing, push-back and aircraft positioning.",
@@ -193,7 +193,7 @@
     "cargo": {
       "label": "Cargo and mail warehousing",
       "title": "Cargo and Mail Warehouses and Terminals",
-      "summary": "Receipt, weighing, cubicature, storage and ULD.",
+      "summary": "Receipt, weighing, cubicature, storage and ULD preparation.",
       "bullets": [
         "Receipt, weighing, cubicature and handling of physical cargo and mail.",
         "Temporary storage in airport depots, national or under nationalisation.",
@@ -204,7 +204,7 @@
     "catering": {
       "label": "Air catering",
       "title": "Catering Supply (Food and Beverages)",
-      "summary": "Provisions to the cabin with high-load trucks.",
+      "summary": "Provisions to the cabin door with high-load catering trucks.",
       "bullets": [
         "Hygienic handling and preservation of food under national health regulations.",
         "Operation of authorised high-load catering trucks that couple safely to the cabin doors on the apron."
@@ -213,7 +213,7 @@
     "fbo": {
       "label": "Fixed base operator (FBO)",
       "title": "Fixed Base Operator (FBO)",
-      "summary": "Permits, flight plans, fuelling and aircraft custody.",
+      "summary": "Landing permits, flight plans, fuelling and aircraft custody.",
       "sections": "Sections 1, 4, 6 and 7",
       "bullets": [
         "Reception of crews and executive passengers (VIP lounges).",
@@ -224,7 +224,7 @@
     "avsec": {
       "label": "Aviation security",
       "title": "Aviation Security (AVSEC)",
-      "summary": "Screening, aircraft custody on the apron and ZRS.",
+      "summary": "Screening of passengers and baggage, aircraft custody and ZRS.",
       "bullets": [
         "Screening of passengers, crew and hand and hold baggage (X-ray and metal detector arches).",
         "Custody and surveillance of aircraft parked on the apron.",
