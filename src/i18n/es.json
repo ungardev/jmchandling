@@ -101,8 +101,7 @@
       "Certificación de equipos críticos",
       "Servicio en estación"
     ],
-    "scopeLabel": "ALCANCE",
-    "nextSlide": "Siguiente capacidad"
+    "scopeLabel": "ALCANCE"
   },
   "allies": {
     "title": "Aerolíneas con las que operamos en plataforma",
@@ -325,6 +324,7 @@
     "actionMaintenance": "Cotizar mantenimiento GSE",
     "specialAsideTitle": "Servicios especiales",
     "specialAsideLead": "Atención al pasajero con necesidades especiales y asistencia complementaria a la operación.",
+    "viewSpecialScope": "Ver los 7 servicios especiales",
     "equipmentHeading": "Equipos de plataforma",
     "equipmentIntro": "Seis equipos que mueven la aeronave en rampa: qué hace cada uno y cuándo se usa.",
     "equipmentCatalogLink": "Ver capacidades por familia",
@@ -352,7 +352,7 @@
       "galleryCargoHoldContainer": "Personal de rampa junto a un equipo de carga en la plataforma, al atardecer",
       "galleryConsolidation": "Carrucha de equipaje de JMC, rotulada 09, con carga en la rampa al atardecer",
       "galleryUldStore": "Contenedores ULD almacenados en el terminal de carga",
-      "galleryBaggageSorting": "Operario de rampa empujando una carrucha de equipaje rotulada 07 hacia una aeronave",
+      "galleryBaggageSorting": "Operario empujando una carrucha de equipaje rotulada 07 hacia una aeronave",
       "galleryNightOps": "Carga de equipaje en una aeronave durante una operación nocturna, iluminada por los focos de rampa",
       "galleryNightAircraft": "Aeronave iluminada en la plataforma durante la operación nocturna",
       "galleryBeltLoading": "Aeronave Iberojet en la plataforma con escaleras de acceso y operarios al pie de la puerta",

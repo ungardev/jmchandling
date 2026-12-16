@@ -241,49 +241,17 @@ aqui, no en `/es/servicios` (que redirige con 301 a `/#services`).
 - **Las descripciones de familia caben en una linea**: maximo ~80 caracteres.
   Si una crece, se recorta el copy, no se rompe el ritmo de la retícula.
 
-### Slider de servicios (catalogo de la home)
-
-`src/components/home/ServicesSlider.astro` — el catalogo de servicios: una
-imagen y su alcance a la vez, con paginador numerado. Sustituye al acordeon de
-filas que habia antes (su patron se documento en la version anterior de este
-archivo).
-
-- **La piel es nuestra, no la del componente de referencia**: campo opaco
-  `cargo-deep` con `border-cargo-light/20`, sin `backdrop-filter`, sin radio y
-  sin color de marca ajeno. El panel se solapa sobre la imagen 64 px
-  (`lg:-ml-16`), como en la referencia.
-- **Alto de fila fijo** (`lg:h-[560px]`): asi la imagen no cambia de recorte
-  al cambiar de diapositiva y el paginador no salta. El panel es lo unico que
-  puede desbordar, y entonces se desplaza dentro de el
-  (`overflow-y-auto overscroll-contain`).
-- **El hash se LEE, nunca se escribe**: al cargar se lee `location.hash` y se
-  abre la diapositiva correspondiente; cambiar de diapositiva no reescribe la
-  URL (escribirla la meteria en el historial y el omnibox completaria la URL
-  al teclear el dominio).
-- **El script va `is:inline`**: el sitio sigue sin un solo `.js` en `dist/`
-  (los ~700 bytes del carrusel van dentro del HTML).
-- **La foto de cada familia es dato, no codigo**: `src/data/serviceMedia.ts`
-  mapea familia a foto. Cambiar una foto es una linea. Las fotos actuales
-  son de la operacion real de JMC, pero **no todas depictan su familia**
-  (no hay imagen de limpieza ni de servicio a pasajeros): hay que pedirselas
-  al cliente.
-- A11y: `aria-roledescription="carrusel"`, cada diapositiva con
-  `aria-roledescription="diapositiva"` y `inert` cuando no esta activa, el
-  paginador con `aria-current`, las imagenes inactivas con `aria-hidden`, y
-  las flechas izquierda/derecha sobre la region.
-
 Deep-link targets that must keep resolving:
 - Service families on the home page: `#ramp-gse`, `#aircraft-care`,
   `#fbo-operations`, `#passenger-services`, `#gse-maintenance`
-  (each slide of `ServicesSlider.astro` carries `data-id={family.key}` and the
-  slider reads the hash on load).
+  (each `<details>` in `ServiceAccordion.astro` carries `id={family.key}`).
 - Equipment cards: `#equipment-carrucha`, `#equipment-tractor`,
   `#equipment-tractorService`, `#equipment-water`, `#equipment-belt`,
   `#equipment-gpu`.
 
-These deep links are **read**, never **written**. `ServicesSlider.astro` opens
-the slide that matches `location.hash` on load, but it does not put the fragment
-back into the URL when the slide is changed. If it did, that
+These deep links are **read**, never **written**. `ServiceAccordion.astro` opens
+the panel that matches `location.hash` on load and on `hashchange`, but it does
+not put the fragment back into the URL when a panel is clicked. If it did, that
 URL would land in the browser history and the omnibox would complete it when
 the user types the domain — entering the site would always open a panel
 instead of the home.
@@ -510,7 +478,7 @@ src/
 │                   Label.astro,
 │                   Figure.astro, SpecTable.astro, icons/
 ├── data/           siteContent.ts, allies.ts, credentials.ts, stations.ts,
-│                   habilitations.ts, reasons.ts, serviceMedia.ts,
+│                   habilitations.ts, reasons.ts,
 │                   media.generated.ts (GENERATED)
 ├── i18n/           es.json, en.json, utils.ts
 ├── layouts/        Layout.astro

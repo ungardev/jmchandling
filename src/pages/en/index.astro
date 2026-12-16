@@ -5,7 +5,7 @@ import Footer from '../../components/global/Footer.astro';
 import Hero from '../../components/home/Hero.astro';
 import AlliesStrip from '../../components/home/AlliesStrip.astro';
 import HeroCards from '../../components/home/HeroCards.astro';
-import ServicesSlider from '../../components/home/ServicesSlider.astro';
+import ServiceAccordion from '../../components/home/ServiceAccordion.astro';
 import EquipmentGrid from '../../components/home/EquipmentGrid.astro';
 import SafetySection from '../../components/home/SafetySection.astro';
 import RequestPrompt from '../../components/home/RequestPrompt.astro';
@@ -24,7 +24,7 @@ const t = useTranslations(locale);
     <Hero locale={locale} />
     <HeroCards locale={locale} />
     <AlliesStrip locale={locale} />
-    <ServicesSlider locale={locale} />
+    <ServiceAccordion locale={locale} />
     <EquipmentGrid locale={locale} />
     <span id="operations" class="sr-only" aria-hidden="true"></span>
     <SafetySection locale={locale} />
