@@ -208,6 +208,39 @@ separaciones de la home. El sitio no difumina hacia blanco en ningun punto, y
 un degradado largo entre ink y blanco estira los tonos medios desaturados: una
 franja gris sucia sobre muchisima pantalla.
 
+### Acordeon de servicios (catalogo de la home)
+
+`src/components/home/ServiceAccordion.astro` — el catalogo de servicios vive
+aqui, no en `/es/servicios` (que redirige con 301 a `/#services`).
+
+- **La fila colapsada es una fila de la retícula de 12 columnas**: numero (1) ·
+  titulo (4) · descripcion (6) · chevron (1). Con la retícula las cinco
+  descripciones alinean en columna; con el flujo libre cada una arrancaba donde
+  acababa su titulo y el bloque se leia como un zigzag. La fila va de **70 px**,
+  no de 170.
+- **En movil la fila es solo numero + titulo** (~60 px): las descripciones
+  miden 75 a 135 caracteres y en 330 px de ancho ocupaban de tres a cinco
+  lineas de texto pequeño. El detalle aparece al abrir.
+- **El chevron** (`ui/icons/ChevronDown.astro`) gira 180° al abrir y es
+  decorativo (`aria-hidden`): el `<summary>` ya anuncia el estado abierto o
+  cerrado. La fila cambia de `mist` a `white` al hover, para que se vea que es
+  clicable; el foco conserva el anillo global.
+- **La foto del panel es `lg:sticky lg:top-24` y NO lleva `parallax`**: el
+  parallax tambien anima la posicion vertical y se pelea con el sticky. Con el
+  sticky la foto acompana la lectura del alcance y desaparece el hueco que
+  dejaba bajo la imagen.
+- **Las viñetas del alcance son una lista vertical**, no un `flex-wrap`: en
+  fila se leen como un parrafo corrido.
+- **El CTA por familia ("Cotizar GSE") vive dentro del panel, nunca dentro
+  del `<summary>`**: el contenido de un `<summary>` solo admite *phrasing
+  content*, el clic de un enlace dentro alterna el panel, y MDN advierte que
+  algunos navegadores le asignan al `<summary>` un rol de boton, lo que
+  **elimina todos los roles de sus hijos**. Ademas, cinco CTAs en las filas
+  colapsadas convierten el catalogo en un muro de botones.
+- Por lo mismo, `ui/IndexLabel.astro` es un `<span>` y no un `<p>`.
+- **Las descripciones de familia caben en una linea**: maximo ~80 caracteres.
+  Si una crece, se recorta el copy, no se rompe el ritmo de la retícula.
+
 Deep-link targets that must keep resolving:
 - Service families on the home page: `#ramp-gse`, `#aircraft-care`,
   `#fbo-operations`, `#passenger-services`, `#gse-maintenance`

@@ -17,7 +17,7 @@ const toneClasses = {
 };
 
 const classes = [
-  'font-mono text-xs font-medium uppercase tracking-[0.14em]',
+  'block font-mono text-xs font-medium uppercase tracking-[0.14em]',
   toneClasses[tone],
   className,
 ]
@@ -25,7 +25,10 @@ const classes = [
   .join(' ');
 ---
 
-<p class={classes}>
+<!-- Es un <span> y no un <p> porque vive dentro de un <summary>, cuyo
+     contenido solo admite phrasing content. El display:block mantiene el
+     mismo aspecto que tenia como parrafo. -->
+<span class={classes}>
   {index}
   {label && <span class="ml-2">{label}</span>}
-</p>
+</span>

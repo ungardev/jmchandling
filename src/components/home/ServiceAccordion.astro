@@ -10,6 +10,7 @@ import {
   familyRampGse,
 } from '../../data/media.generated';
 import ActionLink from '../ui/ActionLink.astro';
+import ChevronDown from '../ui/icons/ChevronDown.astro';
 import Button from '../ui/Button.astro';
 import IndexLabel from '../ui/IndexLabel.astro';
 
@@ -82,11 +83,11 @@ const families = serviceFamilies.map((family, position) => {
         <h2 id="task-heading" class="reveal type-h2 max-w-2xl text-balance text-cargo-deep">
           {t('home.taskHeading')}
         </h2>
-        <p class="type-lead mt-5 max-w-xl text-cargo-ink/80">
+        <p class="type-lead mt-5 max-w-2xl text-cargo-ink/80">
           {t('home.taskIntro')}
         </p>
       </div>
-      <div class="col-span-12 lg:col-span-3 lg:col-start-10">
+      <div class="col-span-12 lg:col-span-3 lg:col-start-10 lg:self-start lg:mt-2">
         <Button href={quotePath} variant="secondary" size="sm" arrow>
           {t('home.openCatalog')}
         </Button>
@@ -101,27 +102,38 @@ const families = serviceFamilies.map((family, position) => {
             open={family.index === '01'}
             class="group scroll-mt-24 border-b border-cargo-deep/20"
           >
-            <summary class="flex cursor-pointer list-none items-start gap-x-6 gap-y-3 py-7 md:gap-x-10 md:py-9 [&::-webkit-details-marker]:hidden">
-              <IndexLabel index={family.index} class="mt-1.5 shrink-0" />
-              <span class="flex-1">
-                <span class="type-h3 block text-cargo-deep">{family.title}</span>
-                <span class="type-body mt-2 block max-w-2xl text-cargo-ink/75">{family.description}</span>
+            <!-- La fila colapsada es una fila de la retícula: numero (1) ·
+                 titulo (4) · descripcion (6) · chevron (1). Con la retícula las
+                 cinco descripciones alinean en columna; con el flujo libre
+                 cada una arrancaba donde acababa su titulo y el bloque se leia
+                 como un zigzag. En movil la fila es solo numero + titulo:
+                 las descripciones son de 75 a 135 caracteres y en 330 px de
+                 ancho ocupaban de tres a cinco lineas de texto pequeño. -->
+            <summary
+              class="group relative flex cursor-pointer list-none flex-wrap items-baseline gap-x-4 gap-y-1 py-5 pr-9 transition-colors hover:bg-cargo-white lg:grid lg:grid-cols-12 lg:items-baseline lg:gap-x-6 lg:py-4 lg:pr-0 [&::-webkit-details-marker]:hidden"
+            >
+              <IndexLabel index={family.index} class="shrink-0 lg:col-span-1" />
+              <span class="type-h3 flex-1 text-cargo-deep lg:col-span-4 lg:flex-none">
+                {family.title}
               </span>
-              <span
-                class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center border border-cargo-deep/30 text-cargo-deep transition-colors group-open:border-cargo-deep group-open:bg-cargo-deep group-open:text-cargo-white"
-                aria-hidden="true"
-              >
-                <span class="relative block h-3 w-3">
-                  <span class="absolute left-0 top-1/2 block h-px w-3 -translate-y-1/2 bg-current" />
-                  <span class="absolute left-1/2 top-0 block h-3 w-px -translate-x-1/2 bg-current transition-transform duration-300 group-open:rotate-90 group-open:opacity-0" />
-                </span>
+              <span class="type-meta hidden text-cargo-ink/70 lg:col-span-6 lg:block">
+                {family.description}
               </span>
+              <ChevronDown
+                class="absolute right-0 top-5 h-5 w-5 text-cargo-deep transition-transform duration-300 group-open:rotate-180 lg:static lg:col-span-1 lg:col-start-12 lg:justify-self-end"
+              />
             </summary>
 
+            <!-- La foto se queda pegada al borde superior mientras se lee el
+                 alcance: sin parallax (que tambien anima la posicion vertical
+                 y se pelea con el sticky) y sin el hueco que dejaba bajo la
+                 imagen. -->
             <div class="grid-12 items-start pb-12 pt-2 md:pb-16">
-              <figure class="parallax col-span-12 aspect-[4/3] overflow-hidden bg-cargo-white lg:col-span-5">
+              <figure
+                class="col-span-12 aspect-[4/3] overflow-hidden bg-cargo-white lg:sticky lg:top-24 lg:col-span-5"
+              >
                 <img
-                  class="parallax-media object-cover"
+                  class="h-full w-full object-cover"
                   src={family.media.src}
                   srcset={family.media.srcset}
                   sizes="(min-width: 1024px) 40vw, 100vw"
@@ -141,7 +153,7 @@ const families = serviceFamilies.map((family, position) => {
                       <h3 class="type-h3 text-cargo-deep">{service.title}</h3>
                       <p class="type-body mt-2 max-w-xl text-cargo-ink/80">{service.description}</p>
                       {service.bullets.length > 0 && (
-                        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                        <ul class="mt-4 space-y-2">
                           {service.bullets.map((bullet) => (
                             <li class="type-meta text-cargo-ink/70 before:mr-2 before:content-['—']">{bullet}</li>
                           ))}

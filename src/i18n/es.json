@@ -18,13 +18,13 @@
   "services": {
     "families": {
       "rampTitle": "Plataforma y GSE",
-      "rampDesc": "Equipos de apoyo terrestre para atender aeronaves de pasajeros y carga en plataforma.",
+      "rampDesc": "Equipos de apoyo terrestre para atender aeronaves de pasajeros y carga.",
       "aircraftCareTitle": "Cuidado de aeronaves",
-      "aircraftCareDesc": "Limpieza interior, exterior, desinfección y desinsectación con control operativo.",
+      "aircraftCareDesc": "Limpieza interior y exterior, con desinfección y desinsectación.",
       "operationsTitle": "OBF y operación",
-      "operationsDesc": "Atención integral a la aviación general, corporativa y privada, con despacho, seguimiento y coordinación de la operación en plataforma.",
+      "operationsDesc": "Atención a la aviación general, corporativa y privada: despacho y coordinación.",
       "passengerTitle": "Pasajeros y servicios especiales",
-      "passengerDesc": "Atención al pasajero, asistencia PRM, menores sin acompañante y requerimientos especiales.",
+      "passengerDesc": "Atención al pasajero, asistencia PRM, menores sin acompañante y especiales.",
       "maintenanceTitle": "Mantenimiento GSE",
       "maintenanceDesc": "Soporte preventivo y correctivo para mantener la flota disponible y segura."
     },

@@ -18,13 +18,13 @@
   "services": {
     "families": {
       "rampTitle": "Ramp and GSE",
-      "rampDesc": "Ground support equipment for passenger and cargo aircraft on the ramp.",
+      "rampDesc": "Ground support equipment for passenger and cargo aircraft.",
       "aircraftCareTitle": "Aircraft care",
-      "aircraftCareDesc": "Interior, exterior, disinfection and disinsection services with operational control.",
+      "aircraftCareDesc": "Interior and exterior cleaning, with disinfection and pest control.",
       "operationsTitle": "FBO and operations",
-      "operationsDesc": "Full service for general, corporate and private aviation, with dispatch, flight following and apron coordination.",
+      "operationsDesc": "General, corporate and private aviation: dispatch, permits and custody.",
       "passengerTitle": "Passenger and special services",
-      "passengerDesc": "Passenger traffic, PRM assistance, unaccompanied minors and special requirements.",
+      "passengerDesc": "Passenger handling, PRM assistance, unaccompanied minors and special needs.",
       "maintenanceTitle": "GSE maintenance",
       "maintenanceDesc": "Preventive and corrective support to keep the fleet available and safe."
     },
