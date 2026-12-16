@@ -101,7 +101,8 @@
       "Critical equipment certification",
       "Station service"
     ],
-    "scopeLabel": "SCOPE"
+    "scopeLabel": "SCOPE",
+    "nextSlide": "Next capability"
   },
   "allies": {
     "title": "Airlines we operate with on the ramp",
@@ -324,7 +325,6 @@
     "actionMaintenance": "Quote GSE maintenance",
     "specialAsideTitle": "Special services",
     "specialAsideLead": "Passenger assistance for special requirements and complementary support to the operation.",
-    "viewSpecialScope": "See the 7 special services",
     "equipmentHeading": "Ground support equipment",
     "equipmentIntro": "Six units that move the aircraft on the ramp: what each one does and when it is used.",
     "equipmentCatalogLink": "View capabilities by family",
@@ -352,7 +352,7 @@
       "galleryCargoHoldContainer": "Ramp personnel next to a cargo loader on the apron at dusk",
       "galleryConsolidation": "JMC baggage cart, numbered 09, loaded on the apron at dusk",
       "galleryUldStore": "ULD containers stored at the cargo terminal",
-      "galleryBaggageSorting": "Operator pushing a baggage cart numbered 07 towards an aircraft",
+      "galleryBaggageSorting": "Ramp operator pushing a baggage cart numbered 07 towards an aircraft",
       "galleryNightOps": "Baggage loading on an aircraft during a night operation, lit by ramp floodlights",
       "galleryNightAircraft": "Floodlit aircraft on the apron during night operations",
       "galleryBeltLoading": "Iberojet aircraft on the apron with access stairs and operators at the door",
